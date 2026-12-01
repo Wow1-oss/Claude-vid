@@ -1,2 +1,16 @@
+# Dijana setiap mesin — jangan commit
 config/machine.json
 .venv/
+__pycache__/
+*.pyc
+node_modules/
+
+# Media & output kerja (besar / sulit pelanggan)
+input/
+drafts/
+output/
+transcripts/
+reports/*/
+
+# Simpan laporan benchmark untuk banding antara device
+!reports/benchmark-*.json

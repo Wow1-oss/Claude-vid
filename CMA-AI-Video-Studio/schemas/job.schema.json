@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cma-ai-video-studio/job.schema.json",
+  "title": "CMA job manifest (input/<job_id>/job.json)",
+  "type": "object",
+  "required": ["job_id", "mode", "language", "formats", "draft_resolution", "final_resolution", "fps"],
+  "properties": {
+    "job_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"},
+    "mode": {"enum": ["ai-film", "talking-head", "ads", "corporate-event"]},
+    "language": {"type": "string", "examples": ["ms-MY", "en-MY"]},
+    "duration_target_sec": {"type": ["number", "null"], "minimum": 1},
+    "formats": {"type": "array", "minItems": 1, "items": {"enum": ["16:9", "9:16", "1:1", "4:5"]}},
+    "draft_resolution": {"enum": ["360p", "540p", "720p", "1080p", "1440p", "2160p"]},
+    "final_resolution": {"enum": ["360p", "540p", "720p", "1080p", "1440p", "2160p"]},
+    "fps": {"type": "number", "minimum": 1, "maximum": 120},
+    "brand": {"type": ["string", "null"]},
+    "loudness_lufs": {"type": "number", "default": -14, "description": "Sasaran integrated loudness (EBU R128)"},
+    "true_peak_db": {"type": "number", "default": -1.5},
+    "requires_approval": {"type": "boolean", "default": true},
+    "preserve_originals": {"const": true},
+    "encoder_override": {"type": ["string", "null"], "description": "cth 'libx264' untuk kualiti maksimum; null = ikut config/machine.json"},
+    "created_at": {"type": "string"}
+  },
+  "additionalProperties": true
+}

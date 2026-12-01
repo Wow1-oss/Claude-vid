@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-12-01T14:37:32+00:00",
+  "tier": "D",
+  "machine": {
+    "os": "linux",
+    "os_version": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "arch": "x86_64",
+    "cpu": "x86_64",
+    "ram_gb": 15.7,
+    "gpu": {
+      "vendor": "unknown",
+      "name": null,
+      "vram_gb": null
+    },
+    "ffmpeg": {
+      "final_encoder": "libx264",
+      "draft_encoder": "libx264",
+      "draft_x264_preset": "veryfast",
+      "final_x264_crf": 18,
+      "verified_encoders": [
+        "libx264"
+      ]
+    },
+    "whisper": {
+      "engine": "faster-whisper",
+      "device": "cpu",
+      "compute_type": "int8",
+      "model": "medium"
+    }
+  },
+  "roughcut_duration": 29.854362,
+  "timings_sec": {
+    "doctor": 0.54,
+    "new_job": 0.04,
+    "make_footage": 10.14,
+    "silence": 0.32,
+    "cut": 16.12,
+    "render_draft_3_aspects": 24.61,
+    "qc_drafts": 3.38,
+    "render_final_9x16": 19.67,
+    "qc_final": 2.75
+  },
+  "renders": {
+    "poc-30s_16x9_draft_540p_v01.log.json": {
+      "encoder": "libx264",
+      "seconds": 8.19,
+      "realtime_factor": 0.273,
+      "size_bytes": 3068814
+    },
+    "poc-30s_1x1_draft_540p_v01.log.json": {
+      "encoder": "libx264",
+      "seconds": 7.58,
+      "realtime_factor": 0.253,
+      "size_bytes": 2395693
+    },
+    "poc-30s_9x16_draft_540p_v01.log.json": {
+      "encoder": "libx264",
+      "seconds": 8.57,
+      "realtime_factor": 0.286,
+      "size_bytes": 3654429
+    },
+    "poc-30s_9x16_final_1080p_v01.log.json": {
+      "encoder": "libx264",
+      "seconds": 18.32,
+      "realtime_factor": 0.613,
+      "size_bytes": 17424812
+    }
+  },
+  "qc": {
+    "qc_poc-30s_16x9_draft_540p_v01.json": "WARN",
+    "qc_poc-30s_1x1_draft_540p_v01.json": "WARN",
+    "qc_poc-30s_9x16_draft_540p_v01.json": "WARN",
+    "qc_poc-30s_9x16_final_1080p_v01.json": "WARN"
+  },
+  "passed": true
+}

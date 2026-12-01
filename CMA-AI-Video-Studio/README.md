@@ -98,6 +98,31 @@ Status: SEDIA
 
 ---
 
+## Uji sistem (POC 30 saat)
+
+Selepas Langkah 3, jalankan ujian hujung-ke-hujung. Ia guna video ujian yang dijana sendiri, jadi tiada footage diperlukan:
+
+- Mac: `python3 scripts/poc.py`
+- Windows: `python scripts\poc.py`
+
+Keputusan disimpan dalam `reports/benchmark-<tier>-<os>-<tarikh>.json`. Hantar fail ini supaya prestasi setiap laptop boleh dibandingkan.
+
+## Pipeline
+
+| Script | Tugas |
+|---|---|
+| `scripts/new_job.py` | Cipta job baharu (`input/<job>/`) |
+| `scripts/probe.py` | Maklumat video |
+| `scripts/transcribe.py` | Transkripsi BM tempatan (faster-whisper) |
+| `scripts/silence.py` | Cadangan potongan senyap |
+| `scripts/cut.py` | Rough cut + contact sheet + subtitle ikut masa baharu |
+| `scripts/render.py` | Draft / final, semua aspect ratio, subtitle, loudness |
+| `scripts/qc.py` | Laporan QC automatik |
+
+Panduan setiap jenis video: `templates/*/README.md`. Audit tools: `docs/AUDIT.md`. Senarai QC: `docs/QC_CHECKLIST.md`.
+
+---
+
 ## Setiap kali guna semula
 
 Aktifkan Python environment dahulu:
@@ -125,11 +150,14 @@ Aktifkan Python environment dahulu:
 ```text
 CMA-AI-Video-Studio/
 ├── README.md                              ← fail ini
-├── CMA_AI_Video_Studio_Universal_Plan.md  ← pelan penuh (untuk agent AI)
-└── scripts/
-    ├── setup-mac.sh                       ← setup Mac
-    ├── setup-windows.ps1                  ← setup Windows
-    └── doctor.py                          ← semak laptop & pilih setting
+├── AGENTS.md / CLAUDE.md                  ← arahan untuk agent AI
+├── CMA_AI_Video_Studio_Universal_Plan.md  ← pelan penuh
+├── scripts/                               ← setup, doctor.py dan pipeline (Python)
+├── schemas/                               ← format job.json dan EDL
+├── templates/                             ← resipi 4 jenis video
+├── docs/                                  ← audit, QC checklist, testing plan
+├── tests/                                 ← ujian unit
+└── assets/fonts/                          ← font subtitle (Inter, lesen OFL)
 ```
 
 **Privasi:** semua video diproses di laptop anda sendiri. Tiada footage dimuat naik ke internet tanpa kebenaran anda.

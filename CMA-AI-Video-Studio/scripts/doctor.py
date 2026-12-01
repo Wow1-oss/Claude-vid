@@ -179,7 +179,8 @@ def choose(system: str, ram: float | None, gpu: dict, verified: list[str]) -> di
         whisper = {"engine": "faster-whisper", "device": "cuda", "compute_type": "float16",
                    "model": "large-v3" if vram >= 6 else "medium" if vram >= 4 else "small"}
     else:
-        model = "medium" if r >= 16 else "small" if r >= 8 else "base"
+        # 16 GB laptops report ~15.x GB usable, so the 16 GB tier starts at 15 (and 8 GB at 7).
+        model = "medium" if r >= 15 else "small" if r >= 7 else "base"
         whisper = {"engine": "faster-whisper", "device": "cpu", "compute_type": "int8", "model": model}
         if gpu["vendor"] == "apple":
             whisper["alternative"] = "whisper.cpp (Metal) atau MLX — guna jika benchmark lebih laju"

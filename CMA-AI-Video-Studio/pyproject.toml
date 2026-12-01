@@ -1,0 +1,11 @@
+[project]
+name = "cma-ai-video-studio"
+version = "0.1.0"
+description = "Cross-platform AI video editing pipeline: FFmpeg + faster-whisper (+ Remotion)."
+requires-python = ">=3.10"
+# Teras pipeline guna Python standard library + FFmpeg sahaja.
+dependencies = []
+
+[project.optional-dependencies]
+# Transkripsi tempatan (pasang hanya selepas diluluskan): pip install -e ".[transcribe]"
+transcribe = ["faster-whisper>=1.2,<2"]
