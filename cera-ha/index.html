@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="vendor/gsap.min.js"></script>
+<style>
+:root{--white:#FFFFFF;--sky:#2F7FE0;--navy:#1F4E79;--pale:#EAF3FC}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Poppins","Emoji",sans-serif;color:var(--navy)}
+.abs{position:absolute;left:0;top:0}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.emo{font-family:"Emoji";font-weight:400}
+
+/* ---------- background ---------- */
+#bg{background:linear-gradient(180deg,#EAF3FC 0%,#F4F9FE 55%,#FFFFFF 100%)}
+#vanity{filter:blur(16px);opacity:.85}
+#bgsoft{background:radial-gradient(70% 40% at 50% 48%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)}
+
+/* ---------- world / rig ---------- */
+#world{transform-origin:540px 1500px}
+#rig{transform-origin:540px 1250px}
+#punch{transform-origin:540px 943px}
+#tubeWrap{position:absolute;left:404px;top:560px;width:272px;height:766px;transform-origin:136px 383px;
+  filter:drop-shadow(0 22px 26px rgba(31,78,121,.18))}
+#tubeWrap img,#tubeWrap svg{position:absolute;left:0;width:272px}
+#tbody{top:0;transform-origin:136px 620px}
+#lid{top:683.9px;transform-origin:211.5px 2px}
+#nozzle{top:0;height:766px;overflow:visible}
+svg{overflow:visible}
+#endGlow{position:absolute;left:190px;top:450px;width:700px;height:700px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(47,127,224,.30) 0%,rgba(234,243,252,.55) 45%,rgba(234,243,252,0) 70%)}
+
+/* left hand */
+#lhandPos{position:absolute;left:684px;top:1244px;width:0;height:0;transform:rotate(30deg);transform-origin:0 0}
+#lhandAnim{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+#lhandSvg{position:absolute;left:-300px;top:-100px;width:600px;height:1300px}
+.ring{position:absolute;left:-70px;top:-90px;width:140px;height:140px;border-radius:50%;border:5px solid var(--sky);opacity:0}
+#glowSpot{position:absolute;left:-100px;top:-120px;width:200px;height:200px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(255,255,255,1) 0%,rgba(234,243,252,.9) 30%,rgba(47,127,224,.25) 55%,rgba(47,127,224,0) 72%)}
+
+/* ---------- UI ---------- */
+.pill{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;max-width:800px;text-align:center;
+  background:#fff;border-radius:999px;padding:18px 44px 20px;box-shadow:0 14px 36px rgba(31,78,121,.18);opacity:0}
+.cap{font-weight:800;font-size:64px;line-height:1.15;letter-spacing:-.5px;color:var(--navy)}
+.cap.two{border-radius:52px;padding:22px 52px 26px}
+.w{display:inline-block;margin:0 6px;opacity:0}
+.badge{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;background:var(--sky);color:#fff;font-weight:800;
+  font-size:54px;letter-spacing:-.3px;padding:14px 40px 16px;border-radius:22px;box-shadow:0 14px 34px rgba(47,127,224,.35);opacity:0}
+.chip{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;display:flex;align-items:center;gap:18px;background:#fff;
+  border-radius:999px;padding:14px 40px 14px 18px;font-weight:700;font-size:44px;color:var(--navy);box-shadow:0 14px 34px rgba(31,78,121,.18);opacity:0}
+.ico{flex:0 0 76px;width:76px;height:76px;border-radius:50%;background:var(--pale);display:flex;align-items:center;justify-content:center}
+.ico svg{width:48px;height:48px;fill:none;stroke:var(--sky);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.row{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;min-width:640px;display:flex;align-items:center;gap:22px;background:#fff;
+  border-radius:28px;padding:12px 40px 12px 14px;font-weight:700;font-size:46px;color:var(--navy);box-shadow:0 14px 34px rgba(31,78,121,.16);opacity:0}
+.row .ico{flex-basis:84px;width:84px;height:84px}
+.row .ico svg{width:52px;height:52px}
+.chk{position:absolute;left:0;right:0;margin:0 auto;width:600px;display:flex;align-items:center;gap:22px;background:#fff;
+  border-radius:24px;padding:10px 30px 10px 12px;font-weight:700;font-size:44px;color:var(--navy);box-shadow:0 12px 30px rgba(31,78,121,.15);opacity:0}
+.chk .box{flex:0 0 66px;width:66px;height:66px;border-radius:50%;background:var(--sky);display:flex;align-items:center;justify-content:center}
+.chk .box svg{width:42px;height:42px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.spark{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;opacity:0}
+#endText{position:absolute;left:0;right:0;top:1150px;text-align:center}
+#brand{font-weight:600;font-size:40px;color:var(--navy);opacity:0;letter-spacing:.5px}
+#prod{font-weight:800;font-size:84px;line-height:1.05;color:var(--navy);opacity:0;letter-spacing:-1px}
+#prod span{color:var(--sky)}
+#meta{margin-top:10px;font-weight:600;font-size:38px;color:var(--navy);opacity:0}
+#cta{position:absolute;left:0;right:0;top:1416px;margin:0 auto;width:fit-content;background:var(--sky);color:#fff;font-weight:800;
+  font-size:48px;padding:16px 54px 18px;border-radius:999px;box-shadow:0 16px 40px rgba(47,127,224,.42);opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="bg" class="full clip" data-start="0" data-duration="10"></div>
+
+  <!-- blurred bathroom vanity for depth -->
+  <svg id="vanity" class="full" viewBox="0 0 1080 1920">
+    <defs>
+      <radialGradient id="mir" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".8" stop-color="#F2F7FD"/><stop offset="1" stop-color="#CFE0F3"/></radialGradient>
+    </defs>
+    <circle cx="830" cy="420" r="300" fill="url(#mir)"/>
+    <circle cx="830" cy="420" r="300" fill="none" stroke="#D9C9B4" stroke-width="22"/>
+    <rect x="-40" y="1020" width="1160" height="40" rx="14" fill="#E8DCCD"/>
+    <rect x="-40" y="1056" width="1160" height="26" fill="#D8C8B5"/>
+    <rect x="70" y="800" width="120" height="222" rx="34" fill="#F7D3DD"/><rect x="104" y="760" width="52" height="54" rx="12" fill="#EFB9C8"/>
+    <rect x="215" y="870" width="96" height="152" rx="26" fill="#CFECE2"/>
+    <ellipse cx="135" cy="690" rx="36" ry="90" fill="#BFE2CC" transform="rotate(-25 135 690)"/>
+    <ellipse cx="190" cy="680" rx="30" ry="80" fill="#A9D8BC" transform="rotate(20 190 680)"/>
+    <rect x="845" y="840" width="120" height="182" rx="30" fill="#E2DAF6"/><rect x="882" y="800" width="46" height="50" rx="10" fill="#CFC3EF"/>
+    <rect x="985" y="900" width="86" height="122" rx="24" fill="#FFE6C2"/>
+    <circle cx="300" cy="240" r="60" fill="#FFFFFF" opacity=".8"/><circle cx="120" cy="420" r="38" fill="#FFFFFF" opacity=".7"/>
+  </svg>
+  <div id="bgsoft" class="full"></div>
+
+  <!-- ============ HANDHELD WORLD (idle sway) ============ -->
+  <div id="world" class="full">
+    <div id="endGlow"></div>
+    <div id="rig" class="full">
+      <div id="punch" class="full">
+
+        <!-- right hand: back layer (forearm + palm, behind tube) -->
+        <svg id="handBack" class="full" viewBox="0 0 1080 1920">
+          <defs>
+            <linearGradient id="armG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3C9AA"/><stop offset=".6" stop-color="#EDBB99"/><stop offset="1" stop-color="#DDA07E"/></linearGradient>
+            <radialGradient id="palmG" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#F7D4B9"/><stop offset=".7" stop-color="#EDBA98"/><stop offset="1" stop-color="#E0A584"/></radialGradient>
+          </defs>
+          <path d="M598 1320 C640 1460 680 1650 700 1960 L985 1960 C955 1700 865 1470 772 1320 Z" fill="url(#armG)"/>
+          <path d="M432 1186 C476 1150 640 1146 702 1186 C764 1236 774 1378 724 1440 C664 1502 520 1502 470 1452 C420 1402 404 1240 432 1186 Z" fill="url(#palmG)"/>
+        </svg>
+
+        <!-- tube -->
+        <div id="tubeWrap">
+          <svg id="nozzle" viewBox="0 0 272 766">
+            <defs>
+              <linearGradient id="capG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DADDE1"/><stop offset=".35" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CDD1D6"/></linearGradient>
+              <linearGradient id="creamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9EEF4"/><stop offset=".4" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E9F0"/></linearGradient>
+            </defs>
+            <path d="M54 682 H212 V700 Q212 710 202 710 H64 Q54 710 54 700 Z" fill="url(#capG)"/>
+            <rect x="118" y="704" width="36" height="22" rx="8" fill="url(#capG)"/>
+            <ellipse cx="136" cy="725" rx="9" ry="3.5" fill="#B8C0C9"/>
+            <g id="stream"><rect x="126" y="722" width="20" height="86" rx="10" fill="url(#creamG)"/>
+              <rect x="130" y="728" width="4" height="70" rx="2" fill="#FFFFFF"/></g>
+          </svg>
+          <img id="tbody" src="assets/tube_body.png" alt="">
+          <img id="lid" src="assets/tube_cap.png" alt="">
+        </div>
+
+        <!-- right hand: front layer (fingertips wrap the left edge, thumb on right edge) -->
+        <svg id="handFront" class="full" viewBox="0 0 1080 1920">
+          <defs>
+            <linearGradient id="fingG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8D8BE"/><stop offset=".55" stop-color="#EFBF9E"/><stop offset="1" stop-color="#E2A886"/></linearGradient>
+            <linearGradient id="knuckG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D99C7A" stop-opacity=".55"/><stop offset="1" stop-color="#D99C7A" stop-opacity="0"/></linearGradient>
+            <linearGradient id="thumbG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F8D8BE"/><stop offset=".6" stop-color="#EFBE9D"/><stop offset="1" stop-color="#DFA382"/></linearGradient>
+            <radialGradient id="nailG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFF4EE"/><stop offset="1" stop-color="#F3CFC2"/></radialGradient>
+          </defs>
+          <g id="fingers">
+            <!-- index -->
+            <rect x="402" y="1134" width="80" height="50" rx="25" fill="url(#fingG)"/>
+            <rect x="402" y="1134" width="34" height="50" rx="17" fill="url(#knuckG)"/>
+            <ellipse cx="466" cy="1159" rx="12" ry="16" fill="url(#nailG)"/>
+            <!-- middle -->
+            <rect x="396" y="1187" width="90" height="52" rx="26" fill="url(#fingG)"/>
+            <rect x="396" y="1187" width="34" height="52" rx="17" fill="url(#knuckG)"/>
+            <ellipse cx="470" cy="1213" rx="12" ry="17" fill="url(#nailG)"/>
+            <!-- ring -->
+            <rect x="402" y="1242" width="80" height="50" rx="25" fill="url(#fingG)"/>
+            <rect x="402" y="1242" width="34" height="50" rx="17" fill="url(#knuckG)"/>
+            <ellipse cx="466" cy="1267" rx="12" ry="16" fill="url(#nailG)"/>
+            <!-- pinky -->
+            <rect x="416" y="1295" width="58" height="42" rx="21" fill="url(#fingG)"/>
+            <ellipse cx="460" cy="1316" rx="10" ry="13" fill="url(#nailG)"/>
+          </g>
+          <ellipse cx="712" cy="1404" rx="64" ry="88" transform="rotate(-14 712 1404)" fill="url(#thumbG)"/>
+          <g id="thumb">
+            <g transform="translate(700 1370) rotate(-18.9)">
+              <rect x="-31" y="-236" width="62" height="250" rx="31" fill="url(#thumbG)"/>
+              <ellipse cx="-2" cy="-196" rx="19" ry="25" fill="url(#nailG)"/>
+              <path d="M-20 -128 Q0 -120 20 -128" stroke="#D99C7A" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- left hand: index finger for the cream -->
+    <div id="lhandPos"><div id="lhandAnim">
+      <div id="glowSpot"></div>
+      <svg id="lhandSvg" viewBox="-300 -100 600 1300">
+        <defs>
+          <linearGradient id="lArm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DFA382"/><stop offset=".4" stop-color="#EFBE9D"/><stop offset="1" stop-color="#F5CDB0"/></linearGradient>
+          <linearGradient id="lFing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4AA88"/><stop offset=".45" stop-color="#F6D3B8"/><stop offset="1" stop-color="#EBB794"/></linearGradient>
+          <radialGradient id="lFist" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#F7D4B9"/><stop offset=".75" stop-color="#ECB896"/><stop offset="1" stop-color="#DFA382"/></radialGradient>
+          <radialGradient id="lNail" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFF4EE"/><stop offset="1" stop-color="#F3CFC2"/></radialGradient>
+        </defs>
+        <path d="M-96 330 L96 330 C110 600 130 900 150 1200 L-150 1200 C-130 900 -110 600 -96 330 Z" fill="url(#lArm)"/>
+        <path d="M-112 232 C-122 182 58 168 96 214 C128 262 122 362 80 398 C30 432 -82 428 -112 382 C-136 342 -132 272 -112 232 Z" fill="url(#lFist)"/>
+        <path d="M-96 276 Q-40 262 40 270 M-100 318 Q-40 306 44 314 M-96 358 Q-44 350 30 356" stroke="#D99C7A" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="-34" y="0" width="68" height="262" rx="34" fill="url(#lFing)"/>
+        <ellipse cx="0" cy="34" rx="20" ry="25" fill="url(#lNail)"/>
+        <path d="M-16 100 Q0 106 16 100 M-18 172 Q0 179 18 172" stroke="#D99C7A" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g transform="translate(-40 286) rotate(-22)"><rect x="-70" y="-28" width="150" height="56" rx="28" fill="url(#lFing)"/>
+          <ellipse cx="58" cy="0" rx="17" ry="15" fill="url(#lNail)"/></g>
+        <!-- cream dollop on the fingertip -->
+        <g id="blob" transform="rotate(-30)">
+          <g id="blobIn">
+            <path d="M-40 4 C-46 -20 -24 -36 -4 -34 C2 -52 28 -50 26 -34 C44 -30 48 -6 38 4 C22 14 -24 14 -40 4 Z" fill="url(#creamG)"/>
+            <path d="M-26 -6 C-12 -18 14 -18 26 -8" stroke="#DDE5EE" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="-12" cy="-22" rx="11" ry="6" fill="#FFFFFF" transform="rotate(-20 -12 -22)"/>
+            <circle cx="12" cy="-38" r="3.5" fill="#FFFFFF"/>
+          </g>
+        </g>
+      </svg>
+      <div class="ring" id="r1"></div><div class="ring" id="r2"></div><div class="ring" id="r3"></div>
+    </div></div>
+  </div>
+
+  <!-- ============ UI overlays (not swaying) ============ -->
+  <div id="ui" class="full">
+    <!-- sparkles -->
+    <svg class="spark" id="s0" style="left:330px;top:640px" viewBox="-22 -22 44 44"><path d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5Z" fill="#2F7FE0"/></svg>
+    <svg class="spark" id="s1" style="left:760px;top:610px" viewBox="-22 -22 44 44"><path d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5Z" fill="#9CC6F5"/></svg>
+    <svg class="spark" id="s2" style="left:300px;top:900px" viewBox="-22 -22 44 44"><path d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5Z" fill="#9CC6F5"/></svg>
+    <svg class="spark" id="s3" style="left:790px;top:880px" viewBox="-22 -22 44 44"><path d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5Z" fill="#2F7FE0"/></svg>
+    <svg class="spark" id="s4" style="left:360px;top:1130px" viewBox="-22 -22 44 44"><path d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5Z" fill="#2F7FE0"/></svg>
+    <svg class="spark" id="s5" style="left:740px;top:1110px" viewBox="-22 -22 44 44"><path d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5Z" fill="#9CC6F5"/></svg>
+    <svg class="spark" id="s6" style="left:250px;top:620px" viewBox="-22 -22 44 44"><path d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5Z" fill="#2F7FE0"/></svg>
+    <svg class="spark" id="s7" style="left:840px;top:760px" viewBox="-22 -22 44 44"><path d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5Z" fill="#2F7FE0"/></svg>
+
+    <!-- 0.0 hook -->
+    <div id="cap1" class="pill cap" style="top:230px"><span class="w" id="h0">Dry,</span><span class="w" id="h1">tight</span><span class="w" id="h2">skin?</span><span class="w emo" id="h3">😩</span></div>
+
+    <!-- 1.5 actives -->
+    <div id="b1" class="badge" style="top:230px">7X Ceramides</div>
+    <div id="b2" class="badge" style="top:340px">4D Hyaluronic Acid</div>
+
+    <!-- 3.0 texture -->
+    <div id="cap2" class="pill cap two" style="top:196px"><span class="w" id="t0">Lightweight.</span><br><span class="w" id="t1">Non-greasy.</span></div>
+    <div id="hyd" class="chip" style="top:1396px"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c-3.5 4.6-6 7.9-6 11.2a6 6 0 0 0 12 0C18 10.9 15.5 7.6 12 3z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.6 2.6"/></svg></span><span class="w" id="d0">Deep</span><span class="w" id="d1" style="margin-left:-6px">hydration</span></div>
+
+    <!-- 5.0 benefits -->
+    <div id="row1" class="row" style="top:206px"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8-7 10-4-2-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4.2"/></svg></span><span><span class="w" id="p0">Repairs</span><span class="w" id="p1">skin</span><span class="w" id="p2">barrier</span></span></div>
+    <div id="row2" class="row" style="top:322px"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></span><span><span class="w" id="q0">Soothes</span><span class="w" id="q1">&amp;</span><span class="w" id="q2">calms</span></span></div>
+
+    <!-- 7.0 trust -->
+    <div id="c1" class="chk" style="top:196px"><span class="box"><svg viewBox="0 0 24 24"><path class="tk" d="M5 12.5l4.5 4.5L19 7.5" stroke-dasharray="22" stroke-dashoffset="22"/></svg></span>Alcohol-free</div>
+    <div id="c2" class="chk" style="top:292px"><span class="box"><svg viewBox="0 0 24 24"><path class="tk" d="M5 12.5l4.5 4.5L19 7.5" stroke-dasharray="22" stroke-dashoffset="22"/></svg></span>Fragrance-free</div>
+    <div id="c3" class="chk" style="top:388px"><span class="box"><svg viewBox="0 0 24 24"><path class="tk" d="M5 12.5l4.5 4.5L19 7.5" stroke-dasharray="22" stroke-dashoffset="22"/></svg></span>Sensitive skin OK</div>
+
+    <!-- 8.5 end card -->
+    <div id="endText">
+      <div id="brand">the pastels shop</div>
+      <div id="prod">cera-<span>HA</span></div>
+      <div id="meta">50 ml · Made in Malaysia</div>
+    </div>
+    <div id="cta">Tap to shop <span class="emo">🛒</span></div>
+  </div>
+
+  <!-- ============ audio ============ -->
+  <audio id="music" class="clip" src="audio/music.wav" data-start="0" data-duration="10" data-volume="1"></audio>
+  <audio id="a01" class="clip" src="audio/swoosh.wav" data-start="0.05" data-duration="0.4" data-volume="0.45"></audio>
+  <audio id="a02" class="clip" src="audio/pop.wav" data-start="0.8" data-duration="0.14" data-volume="0.55"></audio>
+  <audio id="a03" class="clip" src="audio/swoosh.wav" data-start="1.42" data-duration="0.4" data-volume="0.4"></audio>
+  <audio id="a04" class="clip" src="audio/pop.wav" data-start="1.65" data-duration="0.14" data-volume="0.55"></audio>
+  <audio id="a05" class="clip" src="audio/pop.wav" data-start="1.95" data-duration="0.14" data-volume="0.55"></audio>
+  <audio id="a06" class="clip" src="audio/sparkle.wav" data-start="2.15" data-duration="1.3" data-volume="0.22"></audio>
+  <audio id="a07" class="clip" src="audio/swoosh.wav" data-start="2.7" data-duration="0.4" data-volume="0.35"></audio>
+  <audio id="a08" class="clip" src="audio/click.wav" data-start="3.0" data-duration="0.09" data-volume="0.7"></audio>
+  <audio id="a09" class="clip" src="audio/squeeze.wav" data-start="3.5" data-duration="0.55" data-volume="0.6"></audio>
+  <audio id="a10" class="clip" src="audio/pop.wav" data-start="4.2" data-duration="0.14" data-volume="0.5"></audio>
+  <audio id="a11" class="clip" src="audio/swoosh.wav" data-start="4.92" data-duration="0.4" data-volume="0.35"></audio>
+  <audio id="a12" class="clip" src="audio/pop.wav" data-start="5.05" data-duration="0.14" data-volume="0.5"></audio>
+  <audio id="a13" class="clip" src="audio/pop.wav" data-start="5.65" data-duration="0.14" data-volume="0.5"></audio>
+  <audio id="a14" class="clip" src="audio/swoosh.wav" data-start="6.72" data-duration="0.4" data-volume="0.35"></audio>
+  <audio id="a15" class="clip" src="audio/click.wav" data-start="6.95" data-duration="0.09" data-volume="0.4"></audio>
+  <audio id="a16" class="clip" src="audio/tick.wav" data-start="7.15" data-duration="0.05" data-volume="0.6"></audio>
+  <audio id="a17" class="clip" src="audio/tick.wav" data-start="7.5" data-duration="0.05" data-volume="0.6"></audio>
+  <audio id="a18" class="clip" src="audio/tick.wav" data-start="7.85" data-duration="0.05" data-volume="0.6"></audio>
+  <audio id="a19" class="clip" src="audio/swoosh.wav" data-start="8.45" data-duration="0.4" data-volume="0.4"></audio>
+  <audio id="a20" class="clip" src="audio/sparkle.wav" data-start="8.75" data-duration="1.25" data-volume="0.4"></audio>
+</div>
+
+<script>
+const BLUE = "#2F7FE0", NAVY = "#1F4E79";
+const tl = gsap.timeline({ paused: true });
+
+// word-by-word karaoke: each word pops in, the newest word is blue, earlier words go navy
+function karaoke(ids, times, endT) {
+  ids.forEach((id, i) => {
+    tl.fromTo(id, { opacity: 0, scale: 0.4, y: 18, color: BLUE },
+                  { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(2.4)" }, times[i]);
+    if (i > 0) tl.to(ids[i - 1], { color: NAVY, duration: 0.1 }, times[i]);
+  });
+  tl.to(ids[ids.length - 1], { color: NAVY, duration: 0.12 }, endT);
+}
+function popIn(id, t, from) {
+  tl.fromTo(id, Object.assign({ opacity: 0, scale: 0.7 }, from || {}),
+                { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.42, ease: "back.out(1.9)" }, t);
+}
+function popOut(id, t) { tl.to(id, { opacity: 0, scale: 0.85, y: -24, duration: 0.18, ease: "power2.in" }, t); }
+
+// ---------- static setup ----------
+gsap.set("#stream", { scaleY: 0, transformOrigin: "136px 722px" });
+gsap.set("#lhandAnim", { x: 0, y: 950 });
+gsap.set("#blobIn", { scale: 0, transformOrigin: "0px 0px" });
+
+// ---------- background drift + idle handheld sway ----------
+tl.fromTo("#vanity", { x: -14 }, { x: 14, duration: 10, ease: "none" }, 0);
+tl.fromTo("#world", { rotation: -1.3, x: -5 }, { rotation: 1.3, x: 5, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 10 }, 0);
+tl.fromTo("#world", { y: -3 }, { y: 3, duration: 1.25, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+
+// ---------- 0.0 HOOK ----------
+tl.fromTo("#rig", { y: 1150, rotation: 6 }, { y: 0, rotation: 0, duration: 0.62, ease: "back.out(1.25)" }, 0);
+tl.fromTo("#cap1", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.3);
+karaoke(["#h0", "#h1", "#h2", "#h3"], [0.34, 0.54, 0.74, 0.94], 1.2);
+tl.to("#punch", { scale: 1.13, duration: 0.1, ease: "power2.out" }, 0.8);
+tl.to("#punch", { scale: 1.0, duration: 0.4, ease: "back.out(2)" }, 0.9);
+popOut("#cap1", 1.36);
+
+// ---------- 1.5 ACTIVES ----------
+tl.to("#rig", { rotation: -7, scale: 1.08, duration: 0.5, ease: "back.out(1.6)" }, 1.45);
+popIn("#b1", 1.62, { x: -700, scale: 1 });
+popIn("#b2", 1.92, { x: 700, scale: 1 });
+const SP = [["#s0",-60,-40],["#s1",60,-50],["#s2",-70,10],["#s3",70,0],["#s4",-50,50],["#s5",60,40],["#s6",-40,-60],["#s7",50,-30]];
+SP.forEach(([id, dx, dy], i) => {
+  const t = 2.12 + i * 0.03;
+  tl.fromTo(id, { opacity: 0, scale: 0, x: 0, y: 0, rotation: 0 },
+                { opacity: 1, scale: 1.1, x: dx * 0.5, y: dy * 0.5, rotation: 45, duration: 0.25, ease: "back.out(2)" }, t);
+  tl.to(id, { opacity: 0, scale: 0.2, x: dx, y: dy, rotation: 90, duration: 0.35, ease: "power2.in" }, t + 0.3);
+});
+popOut("#b1", 2.8); popOut("#b2", 2.85);
+
+// ---------- 3.0 TEXTURE ----------
+tl.to("#rig", { x: 120, y: -120, rotation: -12, scale: 1, duration: 0.4, ease: "power2.inOut" }, 2.65);
+tl.to("#lid", { rotation: -118, duration: 0.32, ease: "back.out(1.6)" }, 3.0);
+tl.to("#lhandAnim", { y: 0, duration: 0.5, ease: "power3.out" }, 2.95);
+tl.fromTo("#cap2", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 3.1);
+karaoke(["#t0", "#t1"], [3.14, 3.5], 4.4);
+// squeeze pose: thumb presses, fingers grip, tube squishes
+tl.to("#thumb", { rotation: -3.5, svgOrigin: "700 1370", duration: 0.18, ease: "power2.out" }, 3.45);
+tl.to("#fingers", { x: 5, duration: 0.18, ease: "power2.out" }, 3.45);
+tl.to("#tbody", { scaleX: 0.95, scaleY: 1.01, duration: 0.2, ease: "power2.out" }, 3.47);
+tl.to("#stream", { scaleY: 1, duration: 0.42, ease: "power1.in" }, 3.55);
+tl.to("#blobIn", { scale: 1.45, duration: 0.42, ease: "back.out(2.2)" }, 3.85);
+tl.to("#stream", { scaleY: 0, transformOrigin: "136px 808px", duration: 0.2, ease: "power2.in" }, 4.18);
+tl.to("#thumb", { rotation: 0, svgOrigin: "700 1370", duration: 0.25, ease: "back.out(2)" }, 4.15);
+tl.to("#fingers", { x: 0, duration: 0.25, ease: "power2.out" }, 4.15);
+tl.to("#tbody", { scaleX: 1, scaleY: 1, duration: 0.35, ease: "back.out(3)" }, 4.15);
+// deep hydration chip + ripples
+popIn("#hyd", 4.2);
+karaoke(["#d0", "#d1"], [4.26, 4.42], 4.75);
+["#r1", "#r2", "#r3"].forEach((id, i) => {
+  tl.set(id, { opacity: 0.85, scale: 0.4 }, 4.15 + i * 0.22);
+  tl.to(id, { opacity: 0, scale: 2.3, duration: 0.8, ease: "power1.out" }, 4.15 + i * 0.22);
+});
+popOut("#cap2", 4.82); popOut("#hyd", 4.86);
+
+// ---------- 5.0 BENEFITS ----------
+// fingertip rubs, cream melts into a soft glow
+tl.to("#lhandAnim", { y: -20, duration: 0.25, ease: "power2.out" }, 4.95);
+tl.to("#lhandAnim", { x: 16, rotation: 4, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 6 }, 5.1);
+tl.to("#blobIn", { scale: 0.35, opacity: 0, duration: 1.0, ease: "power1.in" }, 5.2);
+tl.fromTo("#glowSpot", { opacity: 0, scale: 0.4 }, { opacity: 0.8, scale: 1.25, duration: 0.8, ease: "power2.out" }, 5.4);
+tl.to("#glowSpot", { opacity: 0, scale: 1.5, duration: 0.5, ease: "power1.in" }, 6.3);
+popIn("#row1", 5.0, { x: -60 });
+karaoke(["#p0", "#p1", "#p2"], [5.05, 5.2, 5.35], 5.6);
+popIn("#row2", 5.6, { x: -60 });
+karaoke(["#q0", "#q1", "#q2"], [5.65, 5.8, 5.95], 6.3);
+popOut("#row1", 6.8); popOut("#row2", 6.85);
+
+// ---------- 7.0 TRUST ----------
+tl.to("#lhandAnim", { y: 1000, x: 0, rotation: 0, duration: 0.4, ease: "power2.in" }, 6.6);
+tl.to("#rig", { x: 0, y: 0, rotation: 0, duration: 0.42, ease: "power2.inOut" }, 6.72);
+tl.to("#lid", { rotation: 0, duration: 0.22, ease: "power2.in" }, 6.75);
+[["#c1", 7.1], ["#c2", 7.45], ["#c3", 7.8]].forEach(([id, t]) => {
+  popIn(id, t, { x: 80, scale: 0.9 });
+  tl.to(id + " .tk", { strokeDashoffset: 0, duration: 0.22, ease: "power2.out" }, t + 0.05);
+  tl.fromTo(id + " .box", { scale: 0.6 }, { scale: 1, duration: 0.35, ease: "back.out(3)" }, t + 0.05);
+});
+popOut("#c1", 8.3); popOut("#c2", 8.34); popOut("#c3", 8.38);
+
+// ---------- 8.5 END CARD ----------
+tl.to(["#handBack", "#handFront"], { y: 1150, duration: 0.45, ease: "power2.in" }, 8.42);
+tl.to("#tubeWrap", { y: -185, scale: 0.9, duration: 0.6, ease: "back.out(1.4)" }, 8.5);
+tl.to("#tubeWrap", { y: -198, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 1 }, 9.1);
+tl.fromTo("#endGlow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 8.6);
+tl.fromTo("#brand", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 8.75);
+tl.fromTo("#prod", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 8.85);
+tl.fromTo("#meta", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 9.0);
+tl.fromTo("#cta", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.4)" }, 9.12);
+tl.to("#cta", { scale: 1.07, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 1 }, 9.56);
+[["#s1", 8.8], ["#s6", 8.9], ["#s3", 9.0], ["#s4", 9.1]].forEach(([id, t]) => {
+  tl.fromTo(id, { opacity: 0, scale: 0, x: 0, y: 0, rotation: 0 }, { opacity: 0.9, scale: 0.9, rotation: 45, duration: 0.3, ease: "back.out(2)" }, t);
+  tl.to(id, { opacity: 0, scale: 0.3, rotation: 90, duration: 0.35, ease: "power1.in" }, t + 0.45);
+});
+tl.set({}, {}, 10);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
