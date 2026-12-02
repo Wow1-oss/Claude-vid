@@ -12,16 +12,17 @@ seg(){ # name src start dur grade [speed]
     -color_primaries bt709 -color_trc bt709 -colorspace bt709 work/$1.mp4
 }
 seg b01 clipB 0.00 2.45 "$GB"
-seg b02 clipB 2.55 1.70 "$GB"
-seg b03 clipA 0.80 1.20 "$GA"
+seg b02 clipB 2.55 1.40 "$GB"
+seg b03 clipA 0.51 1.49 "$GA"
 seg b04 clipA 2.10 1.60 "$GA"
-seg b05 clipA 3.90 1.10 "$GA"
-seg b06 clipA 5.00 1.43 "$GA" 0.7
+seg b05 clipA 3.97 1.10 "$GA" 0.895
+seg b06 clipA 4.97 1.43 "$GA" 0.71
 seg b07 clipB 6.05 1.30 "$GB"
 seg b08 clipB 4.35 1.30 "$GB"
 seg b09 clipB 8.05 1.98 "$GB"
 seg b10 clipA 6.00 2.00 "$GA"
-ls work/b*.mp4 | sed "s/^/file '/;s/$/'/;s#work/##" > work/list.txt
+python3 fix_labels.py
+ls work/b??.mp4 | sed "s/^/file '/;s/$/'/;s#work/##" > work/list.txt
 ffmpeg -v error -y -f concat -safe 0 -i work/list.txt -c:v libx264 -crf 15 -pix_fmt yuv420p -r 30 \
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
   -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 footage.mp4

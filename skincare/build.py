@@ -4,7 +4,7 @@ import json
 W = json.load(open("words.json"))
 TOTAL = 17.27
 VID_END = 16.067          # end card starts here
-B = [0, 2.467, 4.167, 5.367, 6.967, 8.067, 9.5, 10.8, 12.1, 14.067, 16.067]  # beat starts
+B = [0, 2.0, 3.867, 5.367, 6.967, 8.067, 9.5, 10.8, 12.1, 14.067, 16.067]  # beat starts
 
 # ---------- captions ----------
 CHUNKS = [3, 4, 3, 1, 1, 3, 2, 3]
@@ -133,7 +133,7 @@ svg.lead{{position:absolute;left:0;top:0;overflow:visible;opacity:0}}
       <div id="glow"></div>
       <div id="bt1" class="bt f-big-shoulders-display">SEMUA</div>
       <div id="bt2" class="bt f-big-shoulders-display">SKINCARE?</div>
-      <video id="cut" class="clip" src="cut_hook.webm" muted data-start="0" data-duration="2.467"></video>
+      <video id="cut" class="clip" src="cut_hook.webm" muted data-start="0" data-duration="2.0"></video>
       <div id="vig"></div>
     </div>
   </div>
@@ -162,14 +162,14 @@ svg.lead{{position:absolute;left:0;top:0;overflow:visible;opacity:0}}
   <div id="weight"><div class="n f-big-shoulders-display"><span id="wnum">0</span> g</div><div class="u f-plus-jakarta-sans">satu kit, ringan untuk travel</div></div>
   <div id="captions">{''.join(caps_html)}</div>
   <div id="cta"><img src="img/box.jpg"><div class="info"><div class="brand f-plus-jakarta-sans">THE PASTELS SHOP</div>
-    <div class="name f-big-shoulders-display">DERMA SERIES<br>3-IN-1 TRIAL KIT</div><span id="ctabtn" class="btn f-plus-jakarta-sans">Dapatkan sekarang</span></div></div>
+    <div class="name f-big-shoulders-display">DERMA SERIES<br>3-IN-1 TRIAL KIT</div><span id="ctabtn" class="btn f-plus-jakarta-sans">Sesuai bawa travel!</span></div></div>
   <div id="tapring"></div>
   <div id="finger">{FINGER}</div>
   <div id="end" class="clip" data-start="{VID_END - 0.2}" data-duration="{round(TOTAL - VID_END + 0.2, 3)}">
     <div class="bg"></div><img class="hero" src="img/hero.jpg">
     <div class="tagl f-instrument-serif">Rutin barrier, <em>saiz travel.</em></div>
     <div class="nm f-plus-jakarta-sans">DERMA SERIES · 3-IN-1 TRIAL KIT</div>
-    <span id="endbtn" class="btn f-plus-jakarta-sans">Dapatkan sekarang</span>
+    <span id="endbtn" class="btn f-plus-jakarta-sans">Sesuai bawa travel!</span>
   </div>
   <div id="flash"></div>
   <div id="prog"></div>
@@ -190,7 +190,7 @@ punch.forEach(([t,s])=>{{
   tl.to("#cam", {{scale:1, duration:F(16), ease:E.move}}, t+0.75);
 }});
 // key light follows each shot
-const lights = [[0,540,520],[2.467,420,800],[4.167,560,760],[5.367,560,1000],[6.967,400,900],[8.067,760,880],[9.5,480,1050],[10.8,560,1000],[12.1,560,800],[14.067,560,900]];
+const lights = [[0,540,520],[2.0,420,800],[3.867,560,760],[5.367,560,1000],[6.967,400,900],[8.067,760,880],[9.5,480,1050],[10.8,560,1000],[12.1,560,800],[14.067,560,900]];
 lights.forEach(([t,x,y])=>tl.set("#light", {{"--lx":x+"px","--ly":y+"px"}}, t));
 
 // ---------- HOOK ----------
@@ -199,23 +199,23 @@ tl.fromTo("#bt1", {{opacity:0, scale:1.8, y:-30}}, {{opacity:1, scale:1, y:0, du
 tl.to("#bt1", {{opacity:0, y:-80, duration:F(5), ease:E.throw}}, 1.42);
 tl.fromTo("#bt2", {{opacity:0, scale:1.7}}, {{opacity:1, scale:1, duration:F(8), ease:E.snap}}, 1.50);
 tl.to("#bt1", {{y:-14, duration:0.4, ease:"none"}}, 1.02);
-tl.to("#bt2", {{opacity:0, y:-60, duration:F(5), ease:E.throw}}, 2.30);
+tl.to("#bt2", {{opacity:0, y:-60, duration:F(5), ease:E.throw}}, 1.84);
 
 // ---------- REVEAL ----------
-tl.fromTo("#flash", {{opacity:.85}}, {{opacity:0, duration:F(9), ease:E.exit, immediateRender:false}}, 2.467);
-tl.fromTo("#glow", {{opacity:.9}}, {{opacity:.25, duration:1.2, ease:E.soft}}, 2.467);
-tl.to("#glow", {{opacity:0, duration:F(8), ease:E.exit}}, 4.0);
+tl.fromTo("#flash", {{opacity:.85}}, {{opacity:0, duration:F(9), ease:E.exit, immediateRender:false}}, 2.0);
+tl.fromTo("#glow", {{opacity:.9}}, {{opacity:.25, duration:1.2, ease:E.soft}}, 2.0);
+tl.to("#glow", {{opacity:0, duration:F(6), ease:E.exit}}, 3.70);
 tl.fromTo("#wajib", {{opacity:0, scale:1.6, x:40}}, {{opacity:1, scale:1, x:0, duration:F(9), ease:E.snap}}, 3.24);
-tl.to("#wajib", {{opacity:0, y:-40, duration:F(6), ease:E.exit}}, 4.02);
+tl.to("#wajib", {{opacity:0, y:-40, duration:F(5), ease:E.exit}}, 3.70);
 [[0,600,250],[1,960,300],[2,900,470]].forEach(([i,x,y],k)=>{{
   tl.set("#sp"+i, {{left:x, top:y}}, 0);
   tl.fromTo("#sp"+i, {{opacity:0, scale:.4, rotation:0}}, {{opacity:1, scale:1, rotation:90, duration:F(8), ease:E.land}}, 3.30+k*0.08);
-  tl.to("#sp"+i, {{opacity:0, scale:.5, duration:F(8), ease:E.exit}}, 3.80+k*0.05);
+  tl.to("#sp"+i, {{opacity:0, scale:.5, duration:F(5), ease:E.exit}}, 3.62+k*0.04);
 }});
 
 // ---------- 3-IN-1 counter ----------
-tl.fromTo("#count", {{opacity:0, x:-120}}, {{opacity:1, x:0, duration:F(10), ease:E.land}}, 4.2);
-[[4.45,"1"],[4.65,"2"],[4.85,"3"]].forEach(([t,v])=>{{
+tl.fromTo("#count", {{opacity:0, x:-120}}, {{opacity:1, x:0, duration:F(10), ease:E.land}}, 3.90);
+[[4.15,"1"],[4.40,"2"],[4.65,"3"]].forEach(([t,v])=>{{
   tl.set("#cnum", {{textContent:v}}, t);
   tl.fromTo("#cnum", {{scale:1.25}}, {{scale:1, duration:F(6), ease:E.snap, immediateRender:false}}, t);
 }});
