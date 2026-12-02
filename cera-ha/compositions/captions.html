@@ -1,0 +1,69 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Inter Cera";
+      src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .cap {
+      position: absolute;
+      left: 108px;
+      width: 864px;
+      height: 80px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .cap .t {
+      display: block;
+      font-family: "Inter Cera", "Inter", sans-serif;
+      font-weight: 500;
+      font-size: 58px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      white-space: nowrap;
+      text-shadow:
+        0 2px 14px rgba(20, 30, 45, 0.32),
+        0 1px 3px rgba(20, 30, 45, 0.22);
+      opacity: 0;
+    }
+    #cap1 { top: 1330px; }
+    #cap2 { top: 176px; }
+    #cap3 { top: 1430px; }
+    #cap4 { top: 1300px; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap1" class="clip cap" data-start="0" data-duration="1.9">
+      <span id="cap1-t" class="t">dry, tight skin?</span>
+    </div>
+    <div id="cap2" class="clip cap" data-start="2" data-duration="1.42">
+      <span id="cap2-t" class="t">7x ceramides + 4d ha</span>
+    </div>
+    <div id="cap3" class="clip cap" data-start="3.5" data-duration="1.9">
+      <span id="cap3-t" class="t">deep hydration</span>
+    </div>
+    <div id="cap4" class="clip cap" data-start="6.1" data-duration="1.25">
+      <span id="cap4-t" class="t">barrier repair, calm skin</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // [id, in, out-end]
+    [
+      ["#cap1-t", 0.0, 1.9],
+      ["#cap2-t", 2.0, 3.42],
+      ["#cap3-t", 3.5, 5.4],
+      ["#cap4-t", 6.1, 7.35],
+    ].forEach(([sel, tin, tend]) => {
+      tl.fromTo(sel, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, tin);
+      tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power1.in", immediateRender: false }, tend - 0.32);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

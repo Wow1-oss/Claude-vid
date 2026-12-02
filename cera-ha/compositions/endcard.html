@@ -1,0 +1,104 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Inter Cera";
+      src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #ec-bg {
+      position: absolute;
+      inset: 0;
+      background: #eaf3fc;
+      opacity: 0;
+    }
+    #ec-copy {
+      position: absolute;
+      left: 108px;
+      width: 864px;
+      top: 300px;
+      text-align: center;
+      font-family: "Inter Cera", "Inter", sans-serif;
+      font-weight: 500;
+      color: #1f4e79;
+    }
+    .ec-line {
+      display: block;
+      font-size: 54px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    #ec-rule {
+      display: block;
+      width: 72px;
+      height: 2px;
+      margin: 34px auto 0;
+      background: #2f7fe0;
+      opacity: 0;
+    }
+    #ec-link {
+      display: block;
+      margin-top: 26px;
+      font-size: 32px;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      color: #1f4e79;
+      opacity: 0;
+    }
+    #ec-prod {
+      position: absolute;
+      left: 386px;
+      top: 590px;
+      width: 308px;
+      height: 883px;
+      opacity: 0;
+    }
+    #ec-prod img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 308px;
+      height: 883px;
+    }
+    #ec-shadow {
+      position: absolute;
+      left: 350px;
+      top: 1448px;
+      width: 380px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(31, 78, 121, 0.18), rgba(31, 78, 121, 0));
+      opacity: 0;
+    }
+  </style>
+  <div data-hf-id="hf-00mi" id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-6v8j" id="ec-bg"></div>
+    <div data-hf-id="hf-sie2" id="ec-shadow"></div>
+    <div data-hf-id="hf-vj95" id="ec-prod"><img data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.22,&quot;contrast&quot;:-0.04,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:-0.3,&quot;tint&quot;:0,&quot;vibrance&quot;:-0.1,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-bbq6" id="ec-prod-img" src="assets/img/product_cutout.png" alt="cera-HA light moisturiser"></div>
+    <div data-hf-id="hf-7rox" id="ec-copy">
+      <span data-hf-id="hf-onr2" id="ec-l1" class="ec-line">the pastels shop cera-ha</span>
+      <span data-hf-id="hf-7v5j" id="ec-l2" class="ec-line">alcohol-free · fragrance-free</span>
+      <span data-hf-id="hf-yujl" id="ec-rule"></span>
+      <span data-hf-id="hf-9rfg" id="ec-link">link in bio</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const rise = { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" };
+    // 0.3 s cross-dissolve from the last shot
+    tl.fromTo("#ec-bg", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 0);
+    tl.fromTo("#ec-prod", { opacity: 0, y: 12 }, { ...rise }, 0.2);
+    tl.fromTo("#ec-shadow", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.2);
+    tl.fromTo("#ec-l1", { opacity: 0, y: 12 }, { ...rise }, 0.3);
+    tl.fromTo("#ec-l2", { opacity: 0, y: 12 }, { ...rise }, 0.4);
+    tl.fromTo("#ec-rule", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.5);
+    tl.fromTo("#ec-link", { opacity: 0, y: 12 }, { opacity: 0.8, y: 0, duration: 0.4, ease: "power2.out" }, 0.5);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>
