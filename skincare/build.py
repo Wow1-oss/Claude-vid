@@ -14,7 +14,7 @@ caps_html, caps_js, groups, i = [], [], [], 0
 for n in CHUNKS:
     groups.append(W[i:i + n]); i += n
 for gi, g in enumerate(groups):
-    s = g[0]["s"] - 0.04
+    s = max(0.0, g[0]["s"] - 0.04)
     nxt = groups[gi + 1][0]["s"] - 0.04 if gi + 1 < len(groups) else VID_END
     e = min(nxt, g[-1]["e"] + 0.45)
     spans = "".join(
@@ -179,6 +179,7 @@ svg.lead{{position:absolute;left:0;top:0;overflow:visible;opacity:0}}
 const FPS = 30, F = n => n / FPS;
 const E = {{ land:"power3.out", soft:"power2.out", snap:"expo.out", settle:"back.out(1.15)", exit:"power2.in", throw:"power4.in", move:"power2.inOut" }};
 const T = {json.dumps(TOTAL)}, B = {json.dumps(B)};
+gsap.defaults({{ lazy:false }});
 const tl = gsap.timeline({{ paused: true }});
 tl.set({{}}, {{}}, T);
 
@@ -199,14 +200,14 @@ tl.fromTo("#bt1", {{opacity:0, scale:1.8, y:-30}}, {{opacity:1, scale:1, y:0, du
 tl.to("#bt1", {{opacity:0, y:-80, duration:F(5), ease:E.throw}}, 1.42);
 tl.fromTo("#bt2", {{opacity:0, scale:1.7}}, {{opacity:1, scale:1, duration:F(8), ease:E.snap}}, 1.50);
 tl.to("#bt1", {{y:-14, duration:0.4, ease:"none"}}, 1.02);
-tl.to("#bt2", {{opacity:0, y:-60, duration:F(5), ease:E.throw}}, 1.84);
+tl.to("#bt2", {{opacity:0, y:-60, duration:F(5), ease:E.throw}}, 1.78);
 
 // ---------- REVEAL ----------
 tl.fromTo("#flash", {{opacity:.85}}, {{opacity:0, duration:F(9), ease:E.exit, immediateRender:false}}, 2.0);
 tl.fromTo("#glow", {{opacity:.9}}, {{opacity:.25, duration:1.2, ease:E.soft}}, 2.0);
 tl.to("#glow", {{opacity:0, duration:F(6), ease:E.exit}}, 3.70);
 tl.fromTo("#wajib", {{opacity:0, scale:1.6, x:40}}, {{opacity:1, scale:1, x:0, duration:F(9), ease:E.snap}}, 3.24);
-tl.to("#wajib", {{opacity:0, y:-40, duration:F(5), ease:E.exit}}, 3.70);
+tl.to("#wajib", {{opacity:0, y:-40, duration:F(5), ease:E.exit}}, 3.58);
 [[0,600,250],[1,960,300],[2,900,470]].forEach(([i,x,y],k)=>{{
   tl.set("#sp"+i, {{left:x, top:y}}, 0);
   tl.fromTo("#sp"+i, {{opacity:0, scale:.4, rotation:0}}, {{opacity:1, scale:1, rotation:90, duration:F(8), ease:E.land}}, 3.30+k*0.08);
@@ -219,7 +220,7 @@ tl.fromTo("#count", {{opacity:0, x:-120}}, {{opacity:1, x:0, duration:F(10), eas
   tl.set("#cnum", {{textContent:v}}, t);
   tl.fromTo("#cnum", {{scale:1.25}}, {{scale:1, duration:F(6), ease:E.snap, immediateRender:false}}, t);
 }});
-tl.to("#count", {{opacity:0, x:-80, duration:F(6), ease:E.exit}}, 5.15);
+tl.to("#count", {{opacity:0, x:-80, duration:F(6), ease:E.exit}}, 5.05);
 
 // ---------- feature callouts ----------
 function feature(card, ring, ringb, lead, path, t0, t1){{
@@ -230,8 +231,8 @@ function feature(card, ring, ringb, lead, path, t0, t1){{
   tl.fromTo(ring, {{opacity:0, scale:1.8}}, {{opacity:1, scale:1, duration:F(8), ease:E.snap}}, t0+0.45);
   tl.fromTo(ringb, {{opacity:.9, scale:1}}, {{opacity:0, scale:1.9, duration:F(18), ease:E.soft, immediateRender:false}}, t0+0.6);
   tl.fromTo(ringb, {{opacity:.9, scale:1}}, {{opacity:0, scale:1.9, duration:F(18), ease:E.soft, immediateRender:false}}, t0+1.05);
-  tl.to([card, ring, lead], {{opacity:0, duration:F(6), ease:E.exit}}, t1-F(7));
-  tl.to(card, {{x:-80, duration:F(6), ease:E.exit}}, t1-F(7));
+  tl.to([card, ring, lead], {{opacity:0, duration:F(6), ease:E.exit}}, t1-F(10));
+  tl.to(card, {{x:-80, duration:F(6), ease:E.exit}}, t1-F(10));
 }}
 feature("#card1","#r1","#r1b","#ld1","#lp1", 5.42, 6.967);
 feature("#card2","#r2","#r2b","#ld2","#lp2", 7.02, 8.067);
@@ -241,7 +242,7 @@ feature("#card3","#r3","#r3b","#ld3","#lp3", 8.12, 9.5);
 [["#d1","#t1",9.72,-1],["#d2","#t2",9.92,1],["#d3","#t3",10.12,1]].forEach(([d,tg,t,dir])=>{{
   tl.fromTo(d, {{opacity:0, scale:2.2}}, {{opacity:1, scale:1, duration:F(7), ease:E.snap}}, t);
   tl.fromTo(tg, {{opacity:0, x:120*dir}}, {{opacity:1, x:0, duration:F(10), ease:E.land}}, t+0.04);
-  tl.to([d,tg], {{opacity:0, duration:F(6), ease:E.exit}}, 10.62);
+  tl.to([d,tg], {{opacity:0, duration:F(6), ease:E.exit}}, 10.48);
 }});
 
 // ---------- comel + size gauge ----------
@@ -252,13 +253,13 @@ tl.fromTo("#comel", {{opacity:0, scale:1.7}}, {{opacity:1, scale:1, duration:F(9
   tl.to("#sp"+i, {{opacity:0, scale:.5, duration:F(8), ease:E.exit}}, 11.55+k*0.06);
 }});
 tl.fromTo("#gauge", {{opacity:0, y:50}}, {{opacity:1, y:0, duration:F(10), ease:E.land}}, 11.25);
-tl.to(["#comel","#gauge"], {{opacity:0, y:-40, duration:F(6), ease:E.exit}}, 11.88);
+tl.to(["#comel","#gauge"], {{opacity:0, y:-40, duration:F(6), ease:E.exit}}, 11.78);
 
 // ---------- weight counter ----------
 tl.fromTo("#weight", {{opacity:0, x:-140}}, {{opacity:1, x:0, duration:F(11), ease:E.land}}, 12.40);
 const wv = {{v:0}};
 tl.to(wv, {{v:78, duration:0.72, ease:"power2.out", onUpdate:()=>{{document.getElementById("wnum").textContent="≈ "+Math.round(wv.v);}}}}, 12.52);
-tl.to("#weight", {{opacity:0, x:-80, duration:F(6), ease:E.exit}}, 13.85);
+tl.to("#weight", {{opacity:0, x:-80, duration:F(6), ease:E.exit}}, 13.74);
 
 // ---------- CTA ----------
 tl.fromTo("#cta", {{opacity:0, y:-420}}, {{opacity:1, y:0, duration:F(12), ease:E.settle}}, 14.40);
@@ -277,7 +278,7 @@ tl.fromTo("#end .hero", {{y:120, scale:1.08}}, {{y:0, scale:1, duration:F(14), e
 tl.fromTo("#end .tagl", {{opacity:0, y:50}}, {{opacity:1, y:0, duration:F(11), ease:E.land}}, {VID_END + 0.12});
 tl.fromTo("#end .nm", {{opacity:0, y:30}}, {{opacity:1, y:0, duration:F(10), ease:E.land}}, {VID_END + 0.22});
 tl.fromTo("#endbtn", {{opacity:0, y:40}}, {{opacity:1, y:0, duration:F(10), ease:E.land}}, {VID_END + 0.32});
-tl.to("#endbtn", {{scale:1.05, duration:F(8), ease:E.move, yoyo:true, repeat:1}}, {VID_END + 0.75});
+tl.to("#endbtn", {{scale:1.05, duration:F(6), ease:E.move, yoyo:true, repeat:1}}, {VID_END + 0.70});
 
 // ---------- captions (karaoke) ----------
 const CAPS = {json.dumps(caps_js)};
