@@ -1,0 +1,8 @@
+@font-face{font-family:"F Caveat";src:url("caveat-700-normal.woff2") format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:"F DM Sans";src:url("dm-sans-800-normal.woff2") format("woff2");font-weight:800;font-display:block}
+@font-face{font-family:"F Manrope";src:url("manrope-600-normal.woff2") format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:"F Manrope";src:url("manrope-500-normal.woff2") format("woff2");font-weight:500;font-display:block}
+.f-caveat{font-family:"F Caveat";font-weight:700}
+.f-dm-sans{font-family:"F DM Sans";font-weight:800}
+.f-manrope{font-family:"F Manrope";font-weight:600}
+.f-manrope-m{font-family:"F Manrope";font-weight:500}
