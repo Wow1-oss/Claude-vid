@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="vendor/gsap.min.js"></script>
+<style>
+:root{--white:#FFFDF7;--honey:#EBC36B;--espresso:#49352B;--oat:#E9DDCB;--sage:#7D8C79}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"F Manrope",sans-serif;color:var(--white)}
+#ground{position:absolute;inset:0;background:var(--espresso)}
+#cam{position:absolute;inset:0;transform-origin:52% 32%}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage video{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+#warm{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.35;
+  background:radial-gradient(800px 900px at 35% 20%,rgba(255,214,160,.55),rgba(255,214,160,0) 70%)}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 100% at 50% 35%,rgba(0,0,0,0) 60%,rgba(20,12,8,.35) 100%)}
+#bscrim{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(30,20,14,0) 50%,rgba(30,20,14,.22) 62%,rgba(30,20,14,.42) 100%)}
+svg.draw{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;pointer-events:none}
+svg.draw path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.shadow{text-shadow:0 2px 14px rgba(20,12,8,.6),0 1px 3px rgba(20,12,8,.5)}
+.hand{position:absolute;font-family:"F Caveat";font-weight:700;line-height:.95;opacity:0;white-space:nowrap}
+.head{position:absolute;font-family:"F DM Sans";font-weight:800;letter-spacing:-.01em;opacity:0;white-space:nowrap}
+.hl{position:absolute;background:var(--honey);opacity:0;border-radius:10px 22px 14px 26px}
+.card{position:absolute;width:330px;height:460px;background:var(--oat);border-radius:6px;padding:14px 14px 0;opacity:0;
+  box-shadow:0 20px 44px rgba(20,12,8,.45),0 4px 10px rgba(20,12,8,.25)}
+.card .ph{position:relative;width:302px;height:380px;overflow:hidden;border-radius:3px;background:#2b211b}
+.card .ph video{position:absolute;inset:0;width:302px;height:380px;object-fit:cover}
+.card .lab{position:absolute;left:0;right:0;bottom:12px;margin:0 auto;width:fit-content;font-family:"F Caveat";font-weight:700;font-size:44px;color:var(--espresso);white-space:nowrap}
+.tape{position:absolute;width:110px;height:34px;left:110px;top:-14px;background:rgba(235,195,107,.78)}
+.sub{position:absolute;left:0;right:0;bottom:390px;margin:0 auto;width:fit-content;font-family:"F Manrope";font-weight:600;font-size:46px;
+  padding:6px 24px 9px;border-radius:16px;background:rgba(73,53,43,.62);color:var(--white);opacity:0;white-space:nowrap}
+.sub b{font-weight:600;color:var(--honey)}
+#endbg{position:absolute;inset:0;background:repeating-radial-gradient(circle at 17% 23%,rgba(255,253,247,.04) 0 1px,transparent 1px 4px),radial-gradient(130% 110% at 50% 35%,#5a4236 0%,#49352B 55%,#3a2a22 100%);opacity:0}
+#endpol{position:absolute;left:300px;top:230px;width:480px;height:780px;background:var(--oat);padding:20px 20px 0;border-radius:6px;opacity:0;
+  box-shadow:0 26px 60px rgba(0,0,0,.45)}
+#endpol .ph{width:440px;height:680px;overflow:hidden;border-radius:3px}
+#endpol img{width:440px;height:782px;display:block}
+#endpol .lab{position:absolute;left:0;right:0;bottom:12px;margin:0 auto;width:fit-content;font-family:"F Caveat";font-size:50px;color:var(--espresso)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10.9" data-width="1080" data-height="1920">
+  <div id="ground" class="clip" data-start="0" data-duration="10.9"></div>
+
+  <div id="cam">
+    <div id="stage">
+      <video id="vid" class="clip" src="footage.mp4" data-start="0" data-duration="9.43" data-has-audio="true"></video>
+      <div id="warm"></div>
+      <div id="vig"></div>
+      <div id="bscrim"></div>
+    </div>
+  </div>
+
+  <!-- HOOK -->
+  <div id="h1" class="hand shadow" style="left:62px;top:1090px;font-size:108px">Hotel dekat</div>
+  <div id="h2" class="hand shadow" style="left:62px;top:1192px;font-size:108px">station?</div>
+  <svg class="draw" viewBox="0 0 1080 1920">
+    <path id="pStation" stroke="#EBC36B" stroke-width="6" d="M70,1302 C140,1292 230,1298 330,1288"/>
+  </svg>
+  <div id="hlCheck" class="hl" style="left:50px;top:1352px;width:486px;height:88px"></div>
+  <div id="hCheck" class="head" style="left:70px;top:1354px;font-size:74px;color:#49352B">Check dulu!</div>
+
+  <!-- B-ROLL CARD 1 : Google Map -->
+  <div id="card1" class="card" style="left:56px;top:1000px">
+    <div class="tape"></div>
+    <div class="ph"><video id="bMap" class="clip" src="broll/br_map.mp4" muted data-start="2.34" data-duration="1.66" style="object-position:50% 68%"></video></div>
+    <div class="lab">Google Map</div>
+  </div>
+  <div id="nDekat" class="hand shadow" style="left:440px;top:1000px;font-size:70px">nampak<br>dekat je…</div>
+  <svg class="draw" viewBox="0 0 1080 1920">
+    <path id="pDekatU" stroke="#EBC36B" stroke-width="6" d="M448,1150 C520,1140 600,1146 690,1136"/>
+    <path id="pDekatA" stroke="#FFFDF7" stroke-width="5" d="M470,1180 C462,1226 436,1250 404,1258 M424,1236 L402,1259 L432,1270"/>
+  </svg>
+
+  <!-- STAIRS -->
+  <div id="hlTangga" class="hl" style="left:596px;top:430px;width:330px;height:78px"></div>
+  <div id="tTangga" class="hand" style="left:618px;top:402px;font-size:104px;color:#49352B">tangga!</div>
+  <svg class="draw" viewBox="0 0 1080 1920">
+    <path id="pStairs" stroke="#FFFDF7" stroke-width="5" stroke-dasharray="3 15" d="M900,530 C960,700 965,900 910,1090 C885,1170 860,1230 840,1290"/>
+    <path id="pStairsA" stroke="#FFFDF7" stroke-width="5" d="M820,1268 L838,1293 L862,1274"/>
+  </svg>
+
+  <!-- B-ROLL CARD 2 : Street View -> luggage -->
+  <div id="card2" class="card" style="left:56px;top:1000px">
+    <div class="tape"></div>
+    <div class="ph">
+      <video id="bStreet" class="clip" src="broll/br_street.mp4" muted data-start="6.70" data-duration="1.06" style="object-position:50% 72%"></video>
+      <video id="bWheels" class="clip" src="broll/br_wheels.mp4" muted data-start="7.76" data-duration="0.76" style="object-position:40% 60%"></video>
+    </div>
+    <div id="lab2a" class="lab">Street View</div>
+    <div id="lab2b" class="lab" style="opacity:0">heret luggage…</div>
+  </div>
+  <svg class="draw" viewBox="0 0 1080 1920">
+    <path id="pTick" stroke="#7D8C79" stroke-width="7" d="M342,1428 L358,1446 L388,1410"/>
+  </svg>
+  <div id="nTip" class="hand shadow" style="left:440px;top:1040px;font-size:74px;color:#EBC36B">pro tip!</div>
+  <svg class="draw" viewBox="0 0 1080 1920">
+    <path id="pTipA" stroke="#EBC36B" stroke-width="5" d="M500,1128 C490,1176 456,1206 404,1216 M426,1196 L402,1217 L432,1232"/>
+  </svg>
+
+  <!-- HERO -->
+  <div id="hero1" class="hand shadow" style="left:70px;top:1110px;font-size:120px">lain cerita</div>
+  <div id="hero2" class="hand shadow" style="left:70px;top:1226px;font-size:134px;color:#EBC36B">tau!</div>
+  <svg class="draw" viewBox="0 0 1080 1920">
+    <path id="pHeroU" stroke="#EBC36B" stroke-width="7" d="M72,1380 C150,1368 240,1374 312,1362 M262,1392 C292,1386 322,1386 354,1380"/>
+  </svg>
+
+  <!-- subtitles -->
+  <div id="s1" class="sub">Dalam <b>Google Map</b>,</div>
+  <div id="s2" class="sub">nampak macam dekat je.</div>
+  <div id="s3" class="sub">Sekali kena naik turun <b>tangga</b>.</div>
+  <div id="s4" class="sub">Sejak tu, I check</div>
+  <div id="s5" class="sub"><b>Street View</b>.</div>
+  <div id="s6" class="sub">Heret <b>luggage</b>,</div>
+
+  <!-- END CARD -->
+  <div id="endbg" class="clip" data-start="9.34" data-duration="1.56"></div>
+  <div id="endpol"><div class="ph"><img id="endimg" src="img/praha.jpg" alt=""></div><div class="lab">Praha ✦</div></div>
+  <div id="wm" class="hand" style="left:0;right:0;margin:0 auto;width:fit-content;top:1060px;font-size:160px;color:#FFFDF7">Wanderlogika</div>
+  <svg class="draw" viewBox="0 0 1080 1920">
+    <path id="pWm" stroke="#EBC36B" stroke-width="9" d="M180,1262 C360,1236 620,1234 860,1246 C890,1248 910,1251 930,1256"/>
+  </svg>
+  <div id="tag" class="f-manrope" style="position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:1296px;font-size:46px;color:#E9DDCB;opacity:0">Plan smarter. Wander wisely.</div>
+  <div id="tag2" class="hand" style="left:0;right:0;margin:0 auto;width:fit-content;top:1370px;font-size:90px;color:#EBC36B">Baru enjoy!</div>
+
+  <audio id="music" class="clip" src="audio/music.wav" data-start="0" data-duration="10.9" data-volume="0.16"></audio>
+  <audio id="sfx1" class="clip" src="audio/scribble.wav" data-start="0.66" data-duration="0.45" data-volume="0.30"></audio>
+  <audio id="sfx2" class="clip" src="audio/tick.wav" data-start="1.51" data-duration="0.12" data-volume="0.42"></audio>
+  <audio id="sfx3" class="clip" src="audio/paper.wav" data-start="2.32" data-duration="0.28" data-volume="0.42"></audio>
+  <audio id="sfx4" class="clip" src="audio/scribble.wav" data-start="3.28" data-duration="0.45" data-volume="0.28"></audio>
+  <audio id="sfx5" class="clip" src="audio/whoosh.wav" data-start="3.76" data-duration="0.5" data-volume="0.30"></audio>
+  <audio id="sfx6" class="clip" src="audio/tick.wav" data-start="5.49" data-duration="0.12" data-volume="0.36"></audio>
+  <audio id="sfx7" class="clip" src="audio/paper.wav" data-start="6.68" data-duration="0.28" data-volume="0.42"></audio>
+  <audio id="sfx8" class="clip" src="audio/scribble.wav" data-start="6.98" data-duration="0.45" data-volume="0.26"></audio>
+  <audio id="sfx9" class="clip" src="audio/tick.wav" data-start="7.76" data-duration="0.12" data-volume="0.30"></audio>
+  <audio id="sfx10" class="clip" src="audio/scribble.wav" data-start="9.18" data-duration="0.45" data-volume="0.26"></audio>
+  <audio id="sfx11" class="clip" src="audio/whoosh.wav" data-start="9.12" data-duration="0.5" data-volume="0.34"></audio>
+  <audio id="sfx12" class="clip" src="audio/chime.wav" data-start="9.58" data-duration="1.3" data-volume="0.28"></audio>
+</div>
+
+<script>
+const FPS = 30, F = n => n / FPS;
+const E = {land:"power3.out", soft:"power2.out", snap:"expo.out", settle:"back.out(1.15)",
+  exit:"power2.in", throw:"power4.in", move:"power2.inOut"};
+const tl = gsap.timeline({paused:true});
+const $ = s => document.querySelector(s);
+const WIPE0 = "inset(0% 100% 0% 0%)", WIPE1 = "inset(0% 0% 0% 0%)";
+function draw(sel, t, dur, ease){
+  const p = $(sel), L = Math.ceil(p.getTotalLength()) + 2;
+  if (p.getAttribute("stroke-dasharray")) {
+    tl.fromTo(p, {opacity:0, clipPath:WIPE0}, {opacity:1, clipPath:WIPE1, duration:dur, ease:ease||"power1.inOut"}, t);
+    return;
+  }
+  tl.set(p, {strokeDasharray:L, strokeDashoffset:L, opacity:1}, 0);
+  tl.to(p, {strokeDashoffset:0, duration:dur, ease:ease||"power1.inOut"}, t);
+}
+function write(sel, t, dur){
+  tl.fromTo(sel, {opacity:1, clipPath:WIPE0, x:-14}, {opacity:1, clipPath:WIPE1, x:0, duration:dur, ease:"power1.out"}, t);
+}
+function out(sel, t, dx){
+  tl.to(sel, {x:dx||-40, opacity:0, duration:F(7), ease:E.exit, immediateRender:false}, t);
+}
+function sub(id, a, b){
+  tl.fromTo(id, {opacity:0, y:18}, {opacity:1, y:0, duration:F(9), ease:E.land}, a);
+  tl.to(id, {opacity:0, y:-10, duration:F(6), ease:E.exit, immediateRender:false}, b - F(6));
+}
+
+// camera
+tl.set("#cam", {scale:1.03}, 0);
+tl.to("#cam", {scale:1.055, duration:1.48, ease:"none"}, 0);
+tl.to("#cam", {scale:1.10, duration:F(7), ease:E.snap}, 1.51);
+tl.set("#cam", {scale:1.0}, 2.0);
+tl.to("#cam", {scale:1.03, duration:1.98, ease:"none"}, 2.0);
+tl.set("#cam", {scale:1.0}, 4.0);
+tl.to("#cam", {scale:1.06, duration:1.95, ease:"none"}, 4.0);
+tl.set("#cam", {scale:1.02}, 5.96);
+tl.to("#cam", {scale:1.07, duration:F(7), ease:E.snap}, 6.93);
+tl.set("#cam", {scale:1.0}, 7.59);
+tl.to("#cam", {scale:1.02, duration:1.0, ease:"none"}, 7.59);
+tl.to("#cam", {scale:1.08, duration:F(8), ease:E.snap}, 8.62);
+
+tl.to("#bscrim", {opacity:1, duration:F(10), ease:E.soft}, 0);
+tl.to("#bscrim", {opacity:0, duration:F(8), ease:E.exit}, 9.14);
+
+// HOOK
+write("#h1", 0.00, 0.40);
+write("#h2", 0.64, 0.38);
+draw("#pStation", 0.96, 0.24);
+tl.fromTo("#hlCheck", {opacity:1, clipPath:WIPE0}, {opacity:1, clipPath:WIPE1, duration:F(6), ease:"power2.out"}, 1.48);
+tl.fromTo("#hCheck", {opacity:0, scale:1.25, transformOrigin:"0% 50%"}, {opacity:1, scale:1, duration:F(7), ease:E.snap}, 1.51);
+out(["#h1","#h2","#hCheck","#hlCheck"], 1.88);
+tl.to("#pStation", {opacity:0, duration:F(5), ease:E.exit}, 1.88);
+
+// CARD 1
+tl.set("#card1", {rotation:-3}, 0);
+tl.fromTo("#card1", {opacity:0, x:-420, rotation:-9}, {opacity:1, x:0, rotation:-3, duration:F(13), ease:E.soft}, 2.32);
+tl.fromTo("#bMap", {scale:1.0}, {scale:1.08, duration:1.66, ease:"none"}, 2.34);
+write("#nDekat", 3.26, 0.42);
+draw("#pDekatU", 3.64, 0.22);
+draw("#pDekatA", 3.42, 0.24);
+tl.to("#card1", {x:-460, rotation:-10, opacity:0, duration:F(7), ease:E.throw}, 3.80);
+out(["#nDekat"], 3.82);
+tl.to(["#pDekatU","#pDekatA"], {opacity:0, duration:F(5), ease:E.exit}, 3.84);
+
+// STAIRS
+draw("#pStairs", 4.56, 0.75);
+draw("#pStairsA", 5.28, 0.16);
+tl.fromTo("#hlTangga", {opacity:1, clipPath:WIPE0}, {opacity:1, clipPath:WIPE1, duration:F(7), ease:"power2.out"}, 5.47);
+tl.fromTo("#tTangga", {opacity:0, scale:1.3, transformOrigin:"0% 60%"}, {opacity:1, scale:1, duration:F(8), ease:E.snap}, 5.49);
+out(["#tTangga","#hlTangga"], 5.80, 40);
+tl.to(["#pStairs","#pStairsA"], {opacity:0, duration:F(5), ease:E.exit}, 5.82);
+
+// CARD 2
+tl.set("#card2", {rotation:2.5}, 0);
+tl.fromTo("#card2", {opacity:0, x:-420, rotation:8}, {opacity:1, x:0, rotation:2.5, duration:F(13), ease:E.soft}, 6.68);
+tl.fromTo("#bStreet", {scale:1.0}, {scale:1.07, duration:1.06, ease:"none"}, 6.70);
+draw("#pTick", 7.18, 0.22);
+write("#nTip", 6.96, 0.32);
+draw("#pTipA", 7.18, 0.22);
+tl.to("#card2", {rotation:-2, duration:F(8), ease:E.snap}, 7.76);
+tl.set("#lab2a", {opacity:0}, 7.76);
+tl.set("#pTick", {opacity:0}, 7.76);
+tl.fromTo("#lab2b", {opacity:0, y:10}, {opacity:1, y:0, duration:F(8), ease:E.land}, 7.76);
+tl.fromTo("#bWheels", {scale:1.08}, {scale:1.0, duration:0.76, ease:"none"}, 7.76);
+out(["#nTip"], 7.70);
+tl.to("#pTipA", {opacity:0, duration:F(5), ease:E.exit}, 7.70);
+tl.to("#card2", {x:-460, rotation:-9, opacity:0, duration:F(7), ease:E.throw}, 8.40);
+
+// HERO
+write("#hero1", 8.62, 0.42);
+tl.fromTo("#hero2", {opacity:0, scale:1.3, transformOrigin:"0% 60%"}, {opacity:1, scale:1, duration:F(8), ease:E.snap}, 9.14);
+draw("#pHeroU", 9.18, 0.18);
+tl.to(["#hero1","#hero2","#pHeroU"], {opacity:0, x:-30, duration:F(6), ease:E.exit, immediateRender:false}, 9.30);
+
+// subtitles
+sub("#s1", 2.24, 3.10);
+sub("#s2", 3.22, 4.38);
+sub("#s3", 4.54, 5.96);
+sub("#s4", 6.16, 6.94);
+tl.fromTo("#s5", {opacity:0, scale:1.2}, {opacity:1, scale:1, duration:F(7), ease:E.snap}, 6.94);
+tl.to("#s5", {opacity:0, y:-10, duration:F(6), ease:E.exit, immediateRender:false}, 7.56);
+sub("#s6", 7.76, 8.52);
+
+// END CARD
+tl.fromTo("#endbg", {opacity:1, clipPath:WIPE0}, {opacity:1, clipPath:WIPE1, duration:F(8), ease:E.land}, 9.34);
+tl.fromTo("#endpol", {opacity:0, y:-480, rotation:-8}, {opacity:1, y:0, rotation:3, duration:F(14), ease:E.settle}, 9.42);
+tl.fromTo("#endimg", {scale:1.0, y:-40}, {scale:1.08, y:-70, duration:1.48, ease:"none"}, 9.42);
+write("#wm", 9.56, 0.40);
+draw("#pWm", 9.90, 0.26);
+tl.fromTo("#tag", {opacity:0, y:22}, {opacity:1, y:0, duration:F(11), ease:E.land}, 10.04);
+write("#tag2", 10.28, 0.34);
+tl.to("#wm", {y:-6, duration:0.9, ease:"none"}, 10.0);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+</script>
+</body>
+</html>
