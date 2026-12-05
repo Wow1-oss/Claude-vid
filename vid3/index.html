@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ms" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="vendor/gsap.min.js"></script>
+<style>
+:root{--white:#FFFDF7;--honey:#EBC36B;--espresso:#49352B;--oat:#E9DDCB;--sage:#7D8C79}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:"F Manrope",sans-serif;color:var(--white)}
+#ground{position:absolute;inset:0;background:#2a1f19}
+#cam{position:absolute;inset:0;transform-origin:50% 32%}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage video{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+#warm{position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.22;pointer-events:none;
+  background:radial-gradient(1100px 700px at 18% 0%,rgba(255,214,160,.9),rgba(255,214,160,0) 70%)}
+#grain{position:absolute;inset:-20%;opacity:.05;mix-blend-mode:overlay;pointer-events:none;
+  background-image:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,transparent 1px 3px),repeating-radial-gradient(circle at 73% 61%,#000 0 1px,transparent 1px 4px)}
+#scrim{position:absolute;left:0;right:0;bottom:0;height:300px;pointer-events:none;
+  background:linear-gradient(0deg,rgba(40,27,20,.55),rgba(40,27,20,0))}
+
+/* hook */
+#hook{position:absolute;left:96px;top:330px;opacity:0}
+#hook .k1{font-family:"F Manrope";font-weight:600;font-size:40px;color:var(--oat);letter-spacing:.5px}
+#hook .k2{font-family:"F Dm Sans";font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-1.5px;color:var(--white);
+  text-shadow:0 6px 30px rgba(35,22,15,.35)}
+#hook svg{display:block;margin-top:2px}
+
+/* journal cards */
+.card{position:absolute;width:388px;padding:14px 14px 0;background:var(--oat);border-radius:6px;opacity:0;
+  box-shadow:0 22px 50px rgba(30,18,10,.38),0 2px 6px rgba(30,18,10,.25)}
+.card .ph{position:relative;width:360px;height:560px;overflow:hidden;border-radius:3px;background:#3a2a20}
+.card video{position:absolute;inset:0;width:360px;height:560px;object-fit:cover}
+.card .lab{font-family:"F Caveat";font-weight:700;font-size:46px;line-height:1;color:var(--espresso);padding:12px 4px 16px;white-space:nowrap}
+.card .tape{position:absolute;top:-14px;left:0;right:0;margin:0 auto;width:120px;height:30px;background:rgba(235,195,107,.72)}
+#cPin{left:140px;top:150px}
+#cStreet{left:130px;top:150px}
+#cMetro{left:1400px;top:140px}
+#xMark{position:absolute;left:14px;top:14px;width:360px;height:560px;overflow:visible}
+
+/* area sketch */
+#area{position:absolute;left:110px;top:210px;width:520px;height:520px;opacity:0}
+#area .t{font-family:"F Caveat";font-weight:700;font-size:58px;color:var(--white);position:absolute;left:10px;top:-10px;white-space:nowrap;
+  text-shadow:0 3px 18px rgba(20,12,8,.45)}
+#area .t b{color:var(--honey);font-weight:700}
+#area svg{position:absolute;left:0;top:60px}
+.al{font-family:"F Caveat";font-weight:700;font-size:40px;fill:var(--white)}
+
+/* checklist */
+#jimat{position:absolute;left:150px;top:200px;opacity:0}
+#jimat .h{font-family:"F Caveat";font-weight:700;font-size:64px;color:var(--honey);text-shadow:0 3px 18px rgba(20,12,8,.4)}
+.row{display:flex;align-items:center;gap:18px;margin-top:10px;opacity:0}
+.row svg{flex:0 0 56px}
+.row span{font-family:"F Dm Sans";font-weight:700;font-size:70px;letter-spacing:-1px;color:var(--white);text-shadow:0 4px 22px rgba(20,12,8,.45)}
+
+/* captions */
+#caps{position:absolute;left:0;right:0;top:942px;height:80px}
+.cap{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;white-space:nowrap;opacity:0;
+  font-family:"F Manrope";font-weight:600;font-size:48px;color:var(--white);text-shadow:0 2px 14px rgba(25,15,10,.55)}
+.w{display:inline-block;margin:0 7px;opacity:0}
+.w.k{color:var(--honey)}
+
+/* end card */
+#end{position:absolute;inset:0;opacity:0;clip-path:inset(0 100% 0 0)}
+#end video{position:absolute;inset:-40px;width:2000px;height:1160px;object-fit:cover;filter:blur(10px) brightness(.72) saturate(.9)}
+#end .veil{position:absolute;inset:0;background:radial-gradient(900px 600px at 50% 50%,rgba(73,53,43,.35),rgba(30,20,15,.7))}
+#endIn{position:absolute;left:0;right:0;top:330px;margin:0 auto;width:fit-content;text-align:center}
+#sig{font-family:"F Caveat";font-weight:700;font-size:120px;line-height:1;color:var(--white);opacity:0}
+#endIn svg{display:block;margin:0 auto}
+#tag{font-family:"F Dm Sans";font-weight:800;font-size:66px;letter-spacing:-1px;margin-top:22px;opacity:0}
+#tag b{color:var(--honey);font-weight:800}
+#sub{font-family:"F Manrope";font-weight:500;font-size:32px;color:var(--oat);margin-top:14px;letter-spacing:1px;opacity:0}
+
+#flash{position:absolute;inset:0;background:var(--white);opacity:0;pointer-events:none}
+.stroke{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10.5" data-width="1920" data-height="1080">
+  <div id="ground" class="clip" data-start="0" data-duration="10.5"></div>
+  <div id="cam">
+    <div id="stage">
+      <video id="vid" class="clip" src="footage.mp4" data-start="0" data-duration="9.5" data-has-audio="true"></video>
+      <div id="warm"></div>
+    </div>
+  </div>
+  <div id="scrim"></div>
+
+  <!-- 0:00 hook -->
+  <div id="hook">
+    <div class="k1">Nak susun</div>
+    <div class="k2">itinerary?</div>
+    <svg width="420" height="30" viewBox="0 0 520 34"><path id="hookLine" class="stroke" d="M8 22 C 120 10, 250 30, 380 16 S 490 14, 512 18" stroke="#EBC36B" stroke-width="9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity=".92"/></svg>
+  </div>
+
+  <!-- 1.45 pin card -->
+  <div id="cPin" class="card"><div class="tape"></div>
+    <div class="ph"><video id="brPin" class="clip" src="br_pin.mp4" muted data-start="1.45" data-duration="1.75"></video></div>
+    <div class="lab">pin semua dulu</div>
+  </div>
+
+  <!-- 3.12 area sketch over phone insert -->
+  <div id="area">
+    <div class="t">group <b>ikut kawasan</b></div>
+    <svg width="520" height="460" viewBox="0 0 520 460">
+      <path id="dot1" class="stroke" d="M120 110 C 200 150, 230 220, 300 230 S 380 300, 390 360" stroke="#FFFDF7" stroke-width="5" stroke-dasharray="2 16" opacity="0"/>
+      <path id="c1" class="stroke" d="M120 52 C 175 50, 190 105, 160 140 C 130 172, 62 160, 52 115 C 44 75, 82 52, 128 56" stroke="#EBC36B" stroke-width="7" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <path id="c2" class="stroke" d="M300 172 C 358 170, 370 230, 340 262 C 310 292, 240 280, 232 236 C 226 196, 262 172, 308 176" stroke="#EBC36B" stroke-width="7" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <path id="c3" class="stroke" d="M392 300 C 448 298, 462 356, 432 388 C 402 418, 334 406, 326 362 C 320 322, 354 300, 400 304" stroke="#EBC36B" stroke-width="7" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <g id="p1" opacity="0"><circle cx="98" cy="98" r="7" fill="#FFFDF7"/><circle cx="130" cy="118" r="7" fill="#FFFDF7"/><circle cx="112" cy="132" r="7" fill="#FFFDF7"/></g>
+      <g id="p2" opacity="0"><circle cx="280" cy="216" r="7" fill="#FFFDF7"/><circle cx="310" cy="236" r="7" fill="#FFFDF7"/><circle cx="292" cy="252" r="7" fill="#FFFDF7"/></g>
+      <g id="p3" opacity="0"><circle cx="372" cy="342" r="7" fill="#FFFDF7"/><circle cx="404" cy="360" r="7" fill="#FFFDF7"/><circle cx="386" cy="376" r="7" fill="#FFFDF7"/></g>
+      <text id="l1" class="al" x="176" y="70" opacity="0">A</text>
+      <text id="l2" class="al" x="356" y="190" opacity="0">B</text>
+      <text id="l3" class="al" x="448" y="318" opacity="0">C</text>
+    </svg>
+  </div>
+
+  <!-- 4.62 checklist -->
+  <div id="jimat">
+    <div class="h">jimat...</div>
+    <div class="row" id="r1"><svg width="56" height="56" viewBox="0 0 56 56"><path id="k1" class="stroke" d="M8 30 L 22 44 L 50 10" stroke="#EBC36B" stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span>masa</span></div>
+    <div class="row" id="r2"><svg width="56" height="56" viewBox="0 0 56 56"><path id="k2" class="stroke" d="M8 30 L 22 44 L 50 10" stroke="#EBC36B" stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span>duit</span></div>
+    <div class="row" id="r3"><svg width="56" height="56" viewBox="0 0 56 56"><path id="k3" class="stroke" d="M8 30 L 22 44 L 50 10" stroke="#EBC36B" stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span>tenaga</span></div>
+  </div>
+
+  <!-- 6.62 street card / 7.98 metro card -->
+  <div id="cStreet" class="card"><div class="tape"></div>
+    <div class="ph"><video id="brStreet" class="clip" src="br_street.mp4" muted data-start="6.62" data-duration="2.8"></video></div>
+    <div class="lab">sightseeing <svg width="40" height="36" viewBox="0 0 56 50" style="vertical-align:-4px"><path id="k4" class="stroke" d="M8 26 L 22 40 L 50 6" stroke="#7D8C79" stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
+  </div>
+  <div id="cMetro" class="card"><div class="tape"></div>
+    <div class="ph"><video id="brMetro" class="clip" src="br_metro.mp4" muted data-start="7.98" data-duration="1.47"></video></div>
+    <div class="lab">bukan ni!</div>
+    <svg id="xMark" viewBox="0 0 360 560"><path id="x1" class="stroke" d="M40 120 C 140 230, 220 330, 320 450" stroke="#EBC36B" stroke-width="12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="x2" class="stroke" d="M318 130 C 230 230, 150 340, 44 440" stroke="#EBC36B" stroke-width="12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+  </div>
+
+  <div id="caps"></div>
+
+  <!-- 9.45 end card -->
+  <div id="end">
+    <video id="brAerial" class="clip" src="br_aerial.mp4" muted data-start="9.4" data-duration="1.1"></video>
+    <div class="veil"></div>
+    <div id="endIn">
+      <div id="sig">Wanderlogika</div>
+      <svg width="560" height="30" viewBox="0 0 560 30"><path id="endLine" class="stroke" d="M10 18 C 140 6, 300 26, 420 12 S 530 14, 550 16" stroke="#EBC36B" stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+      <div id="tag">Susun <b>ikut kawasan.</b></div>
+      <div id="sub">jimat masa · duit · tenaga</div>
+    </div>
+  </div>
+  <div id="flash"></div>
+
+  <audio id="music" class="clip" src="audio/music.wav" data-start="0" data-duration="10.5" data-volume="0.16"></audio>
+  <audio id="sfx0" class="clip" src="audio/whoosh.wav" data-start="0.02" data-duration="0.55" data-volume="0.28"></audio>
+  <audio id="sfx1" class="clip" src="audio/marker.wav" data-start="0.5" data-duration="0.5" data-volume="0.3"></audio>
+  <audio id="sfx2" class="clip" src="audio/paper.wav" data-start="1.45" data-duration="0.35" data-volume="0.5"></audio>
+  <audio id="sfx3" class="clip" src="audio/whoosh.wav" data-start="3.05" data-duration="0.55" data-volume="0.25"></audio>
+  <audio id="sfx4" class="clip" src="audio/marker.wav" data-start="3.5" data-duration="0.5" data-volume="0.32"></audio>
+  <audio id="sfx5" class="clip" src="audio/tick.wav" data-start="4.98" data-duration="0.12" data-volume="0.4"></audio>
+  <audio id="sfx6" class="clip" src="audio/tick.wav" data-start="5.68" data-duration="0.12" data-volume="0.4"></audio>
+  <audio id="sfx7" class="clip" src="audio/tick.wav" data-start="6.08" data-duration="0.12" data-volume="0.4"></audio>
+  <audio id="sfx8" class="clip" src="audio/paper.wav" data-start="6.62" data-duration="0.35" data-volume="0.5"></audio>
+  <audio id="sfx9" class="clip" src="audio/paper.wav" data-start="7.98" data-duration="0.35" data-volume="0.5"></audio>
+  <audio id="sfx10" class="clip" src="audio/marker.wav" data-start="8.46" data-duration="0.5" data-volume="0.36"></audio>
+  <audio id="sfx11" class="clip" src="audio/whoosh.wav" data-start="9.3" data-duration="0.55" data-volume="0.35"></audio>
+  <audio id="sfx12" class="clip" src="audio/chime.wav" data-start="9.6" data-duration="0.9" data-volume="0.3"></audio>
+</div>
+
+<script>
+const FPS = 30, F = n => n / FPS;
+const E = { land:"power3.out", soft:"power2.out", snap:"expo.out", settle:"back.out(1.15)", exit:"power2.in", throw:"power4.in", move:"power2.inOut" };
+const tl = gsap.timeline({ paused: true });
+
+/* camera: gentle breathing push + one punch on "bukan" */
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.035, duration: 3.0, ease: "none" }, 1.40);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 1.5, ease: "none", immediateRender: false }, 6.46);
+tl.to("#cam", { scale: 1.07, duration: F(8), ease: E.snap }, 8.02);
+tl.to("#cam", { scale: 1.09, duration: 1.4, ease: "none" }, 8.30);
+
+/* hook */
+tl.fromTo("#hook", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: F(12), ease: E.land }, 0.06);
+tl.from("#hook .k2", { y: 26, duration: F(12), ease: E.land }, 0.12);
+tl.to("#hookLine", { strokeDashoffset: 0, duration: F(14), ease: E.soft }, 0.52);
+tl.to("#hook", { x: -80, opacity: 0, duration: F(7), ease: E.exit }, 1.18);
+
+/* pin card */
+tl.fromTo("#cPin", { x: -140, y: 40, rotation: -9, opacity: 0 }, { x: 0, y: 0, rotation: -3, opacity: 1, duration: F(14), ease: E.soft }, 1.45);
+tl.to("#cPin", { x: -120, rotation: -8, opacity: 0, duration: F(6), ease: E.throw }, 2.96);
+
+/* area sketch */
+tl.fromTo("#area", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: F(10), ease: E.land }, 3.16);
+[["#c1","#p1","#l1",3.48],["#c2","#p2","#l2",3.66],["#c3","#p3","#l3",3.92]].forEach(([c,p,l,t]) => {
+  tl.to(c, { strokeDashoffset: 0, duration: F(10), ease: E.soft }, t);
+  tl.fromTo(p, { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: F(7), ease: E.snap }, t + F(3));
+  tl.fromTo(l, { x: -10, opacity: 0 }, { x: 0, opacity: 1, duration: F(7), ease: E.land }, t + F(5));
+});
+tl.to("#dot1", { opacity: 0.9, duration: F(8) }, 4.14);
+tl.to("#area", { x: -70, opacity: 0, duration: F(7), ease: E.exit }, 4.46);
+
+/* checklist */
+tl.fromTo("#jimat", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: F(10), ease: E.land }, 4.70);
+[["#r1","#k1",4.98],["#r2","#k2",5.68],["#r3","#k3",6.08]].forEach(([r,k,t]) => {
+  tl.fromTo(r, { x: -36, opacity: 0 }, { x: 0, opacity: 1, duration: F(9), ease: E.snap }, t - F(2));
+  tl.to(k, { strokeDashoffset: 0, duration: F(8), ease: E.soft }, t + F(2));
+});
+tl.to("#jimat", { x: -70, opacity: 0, duration: F(7), ease: E.exit }, 6.40);
+
+/* sightseeing vs train station */
+tl.fromTo("#cStreet", { x: -150, y: 40, rotation: -9, opacity: 0 }, { x: 0, y: 0, rotation: -2.5, opacity: 1, duration: F(14), ease: E.soft }, 6.62);
+tl.fromTo("#cMetro", { x: 150, y: 40, rotation: 9, opacity: 0 }, { x: 0, y: 0, rotation: 3, opacity: 1, duration: F(14), ease: E.settle }, 7.98);
+tl.to("#k4", { strokeDashoffset: 0, duration: F(8), ease: E.soft }, 7.30);
+tl.to("#cStreet", { y: -10, rotation: -4, duration: 0.8, ease: E.move }, 8.0);
+tl.to("#x1", { strokeDashoffset: 0, duration: F(7), ease: E.soft }, 8.46);
+tl.to("#x2", { strokeDashoffset: 0, duration: F(7), ease: E.soft }, 8.70);
+tl.to("#cStreet", { x: -130, rotation: -8, opacity: 0, duration: F(7), ease: E.throw }, 9.24);
+tl.to("#cMetro", { x: 130, rotation: 8, opacity: 0, duration: F(7), ease: E.throw }, 9.24);
+
+/* captions: word-by-word, honey keywords */
+const groups = [
+  [1.50, 2.16, [["Pin",1.56],["attractions",1.68]]],
+  [2.16, 3.30, [["dalam",2.18],["Google",2.50,1],["Maps",2.80,1]]],
+  [3.46, 4.64, [["group",3.50],["ikut",3.58],["kawasan",3.90,1]]],
+  [4.74, 6.62, [["jimat",4.78],["masa,",4.98,1],["duit,",5.68,1],["tenaga",6.08,1]]],
+  [6.80, 7.98, [["Kita",6.86],["nak",7.00],["sightseeing,",7.18,1]]],
+  [7.98, 8.42, [["bukan",8.02],["tour",8.20]]],
+  [8.42, 9.30, [["train",8.44,1],["station",8.72,1],["je.",9.06]]],
+];
+const caps = document.getElementById("caps");
+groups.forEach(([gs, ge, ws], gi) => {
+  const c = document.createElement("div"); c.className = "cap"; c.id = "cap" + gi;
+  ws.forEach(([w, t, k], wi) => {
+    const s = document.createElement("span"); s.className = "w" + (k ? " k" : ""); s.id = `w${gi}_${wi}`; s.textContent = w; c.appendChild(s);
+  });
+  caps.appendChild(c);
+  tl.set(c, { opacity: 1 }, gs);
+  ws.forEach(([w, t], wi) => {
+    tl.fromTo(`#w${gi}_${wi}`, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: F(7), ease: E.land }, Math.max(gs, t - F(2)));
+  });
+  tl.to(c, { y: 8, opacity: 0, duration: F(4), ease: E.exit }, ge - F(4));
+});
+
+/* end card (wipe, signature reveal) */
+tl.set("#end", { opacity: 1 }, 9.38);
+tl.fromTo("#end", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: F(9), ease: E.move }, 9.38);
+tl.fromTo("#sig", { y: 30, opacity: 0, clipPath: "inset(0 100% 0 0)" }, { y: 0, opacity: 1, clipPath: "inset(0 0% 0 0)", duration: F(14), ease: E.land }, 9.52);
+tl.to("#endLine", { strokeDashoffset: 0, duration: F(10), ease: E.soft }, 9.80);
+tl.fromTo("#tag", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: F(10), ease: E.land }, 9.86);
+tl.fromTo("#sub", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: F(10), ease: E.land }, 10.0);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+</script>
+</body>
+</html>
