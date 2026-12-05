@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:01,400
+Nak susun itinerary?
+
+2
+00:00:01,560 --> 00:00:02,180
+Pin attractions
+
+3
+00:00:02,180 --> 00:00:03,300
+dalam Google Maps,
+
+4
+00:00:03,500 --> 00:00:04,620
+group ikut kawasan,
+
+5
+00:00:04,780 --> 00:00:06,600
+jimat masa, duit, tenaga.
+
+6
+00:00:06,860 --> 00:00:07,980
+Kita nak sightseeing,
+
+7
+00:00:08,020 --> 00:00:09,400
+bukan tour train station je.
