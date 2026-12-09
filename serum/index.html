@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="vendor/gsap.min.js"></script>
+<style>
+:root{--cream:#fff6ee;--orange:#ef6a2a;--brown:#3a2219;--pink:#f4b6c2;--yellow:#ffd23f;--peach:#ffd9c2}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"F Winky Sans",sans-serif;font-weight:900}
+#ground{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,#f6d9c6,#c98d6c)}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage video{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+#tint{position:absolute;inset:0;background:#55606a;mix-blend-mode:soft-light;opacity:0}
+#glow{position:absolute;inset:0;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(700px 600px at 50% 45%,rgba(255,214,170,.55),rgba(255,214,170,0) 70%)}
+#vig{position:absolute;inset:0;background:radial-gradient(130% 95% at 50% 45%,rgba(0,0,0,0) 60%,rgba(60,25,10,.30) 100%)}
+/* circle on cheek */
+#ring{position:absolute;left:450px;top:900px;width:340px;height:300px;opacity:0}
+/* headlines */
+.hl{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;white-space:nowrap;opacity:0;line-height:1}
+#hDark{top:250px;font-size:150px;color:var(--cream);text-shadow:0 6px 0 var(--orange),0 14px 40px rgba(60,25,10,.45)}
+#h7{top:215px;font-size:260px;color:var(--orange);-webkit-text-stroke:10px var(--cream);paint-order:stroke fill;text-shadow:0 16px 40px rgba(60,25,10,.4)}
+#hKusam{top:300px;font-size:190px;color:#e9e4df;text-shadow:0 8px 0 #6d625b,0 18px 40px rgba(0,0,0,.35)}
+#hTry{top:280px;font-size:210px;color:var(--cream);text-shadow:0 8px 0 var(--orange),0 18px 50px rgba(60,25,10,.45)}
+/* chips */
+.chip{position:absolute;display:flex;align-items:center;gap:16px;padding:18px 32px;border-radius:999px;
+  font-size:62px;line-height:1;white-space:nowrap;opacity:0;box-shadow:0 12px 30px rgba(60,25,10,.28)}
+.c-or{background:var(--orange);color:var(--cream)}
+.c-cr{background:var(--cream);color:var(--brown)}
+.c-pk{background:var(--pink);color:var(--brown)}
+#chDark{left:70px;top:300px}
+#chTak{left:170px;top:430px}
+#chRingan{left:70px;top:330px}
+#chMeresap{left:150px;top:460px}
+#chSens{left:60px;top:560px;font-size:54px}
+#chAcne{left:60px;top:680px;font-size:54px}
+#chNaik{left:0;right:0;margin:0 auto;width:fit-content;top:300px;font-size:84px;padding:22px 40px}
+/* product tag */
+#tag{position:absolute;left:60px;top:560px;width:430px;padding:24px 28px;border-radius:28px;background:var(--cream);color:var(--brown);
+  font-size:40px;line-height:1.12;opacity:0;box-shadow:0 16px 40px rgba(60,25,10,.3)}
+#tag b{display:block;color:var(--orange);font-size:56px;margin-bottom:6px}
+#tagLine{position:absolute;left:190px;top:780px;width:8px;height:120px;border-radius:4px;background:var(--cream);opacity:0;transform-origin:50% 0}
+/* b-roll */
+#broll{position:absolute;inset:0;opacity:0;overflow:hidden}
+#bimg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+#bshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,240,228,.55) 0%,rgba(255,240,228,0) 38%,rgba(60,25,10,0) 70%,rgba(60,25,10,.35) 100%)}
+.capsule{position:absolute;width:62px;height:150px;border-radius:31px;opacity:0;
+  background:linear-gradient(180deg,#ff9a3c 0 50%,#fff6ee 50% 100%);box-shadow:inset -8px -6px 14px rgba(0,0,0,.12),0 10px 20px rgba(60,25,10,.25)}
+#count{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:250px;font-size:250px;line-height:1;color:var(--orange);
+  -webkit-text-stroke:12px var(--cream);paint-order:stroke fill;opacity:0;text-shadow:0 18px 50px rgba(60,25,10,.35)}
+#chVit{left:0;right:0;margin:0 auto;width:fit-content;top:540px;font-size:66px}
+/* polaroid */
+#pol{position:absolute;left:520px;top:430px;width:470px;padding:22px 22px 0;background:#fffdf9;border-radius:10px;opacity:0;
+  box-shadow:0 30px 60px rgba(60,25,10,.35)}
+#pol img{display:block;width:426px;height:560px;object-fit:cover;object-position:50% 40%;border-radius:4px}
+#pol p{font-size:50px;color:var(--brown);text-align:center;padding:16px 0 22px}
+/* calendar */
+#cal{position:absolute;left:0;right:0;margin:0 auto;width:880px;top:520px;padding:40px 40px 46px;border-radius:44px;background:var(--cream);opacity:0;
+  box-shadow:0 30px 70px rgba(60,25,10,.35)}
+#cal h3{font-size:88px;color:var(--brown);text-align:center;margin-bottom:26px}
+#cal h3 span{color:var(--orange)}
+#days{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.day{width:170px;height:150px;border-radius:30px;background:#f3e4d8;color:#b79a88;display:flex;align-items:center;justify-content:center;font-size:84px}
+#d6{background:#f3e4d8}
+#stamp{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:270px;padding:18px 40px;border:8px solid var(--cream);border-radius:22px;
+  background:var(--orange);color:var(--cream);font-size:92px;line-height:1;opacity:0;box-shadow:0 16px 40px rgba(60,25,10,.3)}
+/* basket CTA */
+#basket{position:absolute;left:60px;top:1420px;display:flex;align-items:center;gap:18px;padding:16px 34px 16px 22px;border-radius:999px;
+  background:var(--yellow);color:var(--brown);font-size:56px;line-height:1;opacity:0;box-shadow:0 14px 34px rgba(60,25,10,.35)}
+/* captions */
+#captions{position:absolute;left:0;right:0;top:1300px;height:200px}
+.cap{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;max-width:1000px;opacity:0}
+.pill{background:rgba(255,246,238,.94);color:var(--brown);border-radius:30px;padding:14px 26px 18px;font-size:64px;line-height:1.08;text-align:center;
+  box-shadow:0 10px 30px rgba(60,25,10,.25)}
+.cap.hook .pill,.cap.cta .pill{background:none;box-shadow:none;padding:0;font-size:104px;color:var(--cream);
+  text-shadow:0 6px 0 rgba(60,25,10,.55),0 0 30px rgba(60,25,10,.45)}
+.w{display:inline-block;margin:0 9px}
+.w.em{background:var(--orange);color:var(--cream);border-radius:16px;padding:2px 16px 8px}
+.cap.hook .w.em,.cap.cta .w.em{background:none;color:var(--yellow);padding:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#bar{position:absolute;left:0;top:0;height:8px;width:1080px;background:var(--orange);opacity:.85;transform-origin:0 50%}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="26.53">
+  <div id="ground" class="clip" data-start="0" data-duration="26.53"></div>
+  <div id="cam">
+    <div id="stage">
+      <video id="vid" src="footage.mp4" data-start="0" data-duration="26.53" data-has-audio="true"></video>
+      <div id="tint"></div><div id="glow"></div><div id="vig"></div>
+    </div>
+    <svg id="ring" viewBox="0 0 340 300"><ellipse id="ringE" cx="170" cy="150" rx="150" ry="125" fill="none" stroke="#fff6ee" stroke-width="9"
+      stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="900" transform="rotate(-12 170 150)"/></svg>
+  </div>
+
+  <div id="broll">
+    <img id="bimg" src="img/product.jpg" alt=""><div id="bshade"></div><div class="capsule" id="cp0" style="left:80px;top:-220px"></div><div class="capsule" id="cp1" style="left:250px;top:-220px"></div><div class="capsule" id="cp2" style="left:430px;top:-220px"></div><div class="capsule" id="cp3" style="left:610px;top:-220px"></div><div class="capsule" id="cp4" style="left:800px;top:-220px"></div><div class="capsule" id="cp5" style="left:940px;top:-220px"></div><div class="capsule" id="cp6" style="left:160px;top:-220px"></div><div class="capsule" id="cp7" style="left:520px;top:-220px"></div><div class="capsule" id="cp8" style="left:700px;top:-220px"></div><div class="capsule" id="cp9" style="left:880px;top:-220px"></div><div class="capsule" id="cp10" style="left:330px;top:-220px"></div><div class="capsule" id="cp11" style="left:60px;top:-220px"></div>
+  </div>
+
+  <div id="hDark" class="hl f-winky-sans">DARK SPOT</div>
+  <div id="h7" class="hl f-winky-rough">7 HARI</div>
+  <div id="hKusam" class="hl f-winky-rough">KUSAM</div>
+  <div id="chDark" class="chip c-or f-winky-rough">DARK SPOT</div>
+  <div id="chTak" class="chip c-cr f-winky-sans">tak sekata</div>
+  <div id="tag" class="f-winky-sans"><b class="f-winky-rough">Vitamin C</b>Green Tea Enzyme Brightening Serum</div>
+  <div id="tagLine"></div>
+  <div id="count" class="f-winky-rough">0</div>
+  <div id="chVit" class="chip c-cr f-winky-sans">kapsul Vitamin C</div>
+  <div id="chRingan" class="chip c-pk f-winky-sans"><svg viewBox="0 0 40 40" width="56" height="56" style="flex:0 0 56px"><path d="M33 6C20 7 11 16 10 29l-3 6 3-1c13-1 22-10 23-28z" fill="#f4b6c2"/><path d="M8 34L26 14" stroke="#3a2219" stroke-width="2.5" stroke-linecap="round"/></svg>ringan</div>
+  <div id="chMeresap" class="chip c-or f-winky-rough"><svg viewBox="0 0 40 40" width="56" height="56" style="flex:0 0 56px"><path d="M20 4C14 13 9 19 9 25a11 11 0 0 0 22 0c0-6-5-12-11-21z" fill="#f2a23a"/><path d="M15 26a5 5 0 0 0 5 5" stroke="#fff6ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>cepat meresap</div>
+  <div id="pol"><img src="img/selfie.jpg" alt=""><p class="f-winky-rough">real review!</p></div>
+  <div id="chSens" class="chip c-cr f-winky-sans"><svg viewBox="0 0 40 40" width="54" height="54" style="flex:0 0 54px"><circle cx="20" cy="20" r="18" fill="#5fae7a"/><path d="M11 21l6 6 12-13" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>sensitive skin</div>
+  <div id="chAcne" class="chip c-cr f-winky-sans"><svg viewBox="0 0 40 40" width="54" height="54" style="flex:0 0 54px"><circle cx="20" cy="20" r="18" fill="#5fae7a"/><path d="M11 21l6 6 12-13" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>acne-prone</div>
+  <div id="stamp" class="f-winky-rough">KLINIKAL TEST</div>
+  <div id="cal"><h3 class="f-winky-rough">dalam <span>7 hari</span></h3><div id="days" class="f-winky-rough"><div class="day" id="d0"><span>1</span></div><div class="day" id="d1"><span>2</span></div><div class="day" id="d2"><span>3</span></div><div class="day" id="d3"><span>4</span></div><div class="day" id="d4"><span>5</span></div><div class="day" id="d5"><span>6</span></div><div class="day" id="d6"><span>7</span></div></div></div>
+  <div id="hTry" class="hl f-winky-rough">NAK TRY?</div>
+  <div id="chNaik" class="chip c-or f-winky-rough"><svg viewBox="0 0 40 40" width="60" height="60" style="flex:0 0 60px"><path d="M20 5l13 15h-8v15H15V20H7z" fill="#fff6ee"/></svg>harga naik</div>
+  <div id="basket" class="f-winky-rough"><svg viewBox="0 0 48 48" width="70" height="70" style="flex:0 0 70px"><path d="M8 18h32l-3.5 20a3 3 0 0 1-3 2.5h-19a3 3 0 0 1-3-2.5z" fill="#3a2219"/><path d="M16 18l6-10M32 18l-6-10" stroke="#3a2219" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M18 26v8M24 26v8M30 26v8" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/></svg>tekan beg kuning</div>
+
+  <div id="captions">
+    <div id="cap0" class="cap hook"><div class="pill"><span id="w0" class="w">Dark</span><span id="w1" class="w">spot</span></div></div>
+    <div id="cap1" class="cap hook"><div class="pill"><span id="w2" class="w">boleh</span><span id="w3" class="w">nampak</span></div></div>
+    <div id="cap2" class="cap hook"><div class="pill"><span id="w4" class="w">lebih</span><span id="w5" class="w em f-winky-rough">pudar</span></div></div>
+    <div id="cap3" class="cap hook"><div class="pill"><span id="w6" class="w">dalam</span></div></div>
+    <div id="cap4" class="cap hook"><div class="pill"><span id="w7" class="w em f-winky-rough">7</span><span id="w8" class="w em f-winky-rough">hari.</span></div></div>
+    <div id="cap5" class="cap body"><div class="pill"><span id="w9" class="w">Kadang</span><span id="w10" class="w">bukan</span></div></div>
+    <div id="cap6" class="cap body"><div class="pill"><span id="w11" class="w">makeup</span><span id="w12" class="w">tak</span><span id="w13" class="w">cantik,</span></div></div>
+    <div id="cap7" class="cap body"><div class="pill"><span id="w14" class="w">kulit</span><span id="w15" class="w">yang</span><span id="w16" class="w">nampak</span></div></div>
+    <div id="cap8" class="cap body"><div class="pill"><span id="w17" class="w em f-winky-rough">kusam.</span></div></div>
+    <div id="cap9" class="cap body"><div class="pill"><span id="w18" class="w">Kalau</span><span id="w19" class="w">ada</span></div></div>
+    <div id="cap10" class="cap body"><div class="pill"><span id="w20" class="w em f-winky-rough">dark</span><span id="w21" class="w em f-winky-rough">spot</span></div></div>
+    <div id="cap11" class="cap body"><div class="pill"><span id="w22" class="w">dengan</span><span id="w23" class="w">skin</span><span id="w24" class="w">tone</span></div></div>
+    <div id="cap12" class="cap body"><div class="pill"><span id="w25" class="w">tak</span><span id="w26" class="w em f-winky-rough">sekata,</span></div></div>
+    <div id="cap13" class="cap body"><div class="pill"><span id="w27" class="w">cuba</span><span id="w28" class="w">serum</span></div></div>
+    <div id="cap14" class="cap body"><div class="pill"><span id="w29" class="w em f-winky-rough">Innisfree</span><span id="w30" class="w">ni.</span></div></div>
+    <div id="cap15" class="cap body"><div class="pill"><span id="w31" class="w">Ada</span><span id="w32" class="w em f-winky-rough">90</span><span id="w33" class="w em f-winky-rough">ribu</span></div></div>
+    <div id="cap16" class="cap body"><div class="pill"><span id="w34" class="w">kapsul</span><span id="w35" class="w em f-winky-rough">vitamin</span><span id="w36" class="w em f-winky-rough">C</span></div></div>
+    <div id="cap17" class="cap body"><div class="pill"><span id="w37" class="w">untuk</span><span id="w38" class="w">bantu</span></div></div>
+    <div id="cap18" class="cap body"><div class="pill"><span id="w39" class="w em f-winky-rough">pudarkan</span><span id="w40" class="w">dark</span><span id="w41" class="w">spot.</span></div></div>
+    <div id="cap19" class="cap body"><div class="pill"><span id="w42" class="w">Tekstur</span><span id="w43" class="w">dia</span><span id="w44" class="w em f-winky-rough">ringan,</span></div></div>
+    <div id="cap20" class="cap body"><div class="pill"><span id="w45" class="w">cepat</span><span id="w46" class="w em f-winky-rough">meresap.</span></div></div>
+    <div id="cap21" class="cap body"><div class="pill"><span id="w47" class="w">Tested</span><span id="w48" class="w">on</span></div></div>
+    <div id="cap22" class="cap body"><div class="pill"><span id="w49" class="w em f-winky-rough">sensitive</span><span id="w50" class="w">dan</span></div></div>
+    <div id="cap23" class="cap body"><div class="pill"><span id="w51" class="w em f-winky-rough">acne-prone</span><span id="w52" class="w">skin.</span></div></div>
+    <div id="cap24" class="cap body"><div class="pill"><span id="w53" class="w em f-winky-rough">Klinikal</span><span id="w54" class="w em f-winky-rough">test</span></div></div>
+    <div id="cap25" class="cap body"><div class="pill"><span id="w55" class="w">menunjukkan</span></div></div>
+    <div id="cap26" class="cap body"><div class="pill"><span id="w56" class="w">dark</span><span id="w57" class="w">spot</span><span id="w58" class="w">boleh</span></div></div>
+    <div id="cap27" class="cap body"><div class="pill"><span id="w59" class="w">nampak</span><span id="w60" class="w">lebih</span><span id="w61" class="w em f-winky-rough">pudar</span></div></div>
+    <div id="cap28" class="cap body"><div class="pill"><span id="w62" class="w">dalam</span><span id="w63" class="w em f-winky-rough">7</span><span id="w64" class="w em f-winky-rough">hari.</span></div></div>
+    <div id="cap29" class="cap body"><div class="pill"><span id="w65" class="w">Nak</span><span id="w66" class="w">try?</span></div></div>
+    <div id="cap30" class="cap body"><div class="pill"><span id="w67" class="w">Cepat</span><span id="w68" class="w">check</span><span id="w69" class="w">out</span></div></div>
+    <div id="cap31" class="cap body"><div class="pill"><span id="w70" class="w">before</span><span id="w71" class="w">harga</span><span id="w72" class="w em f-winky-rough">naik!</span></div></div>
+  </div>
+  <div id="flash"></div>
+  <div id="bar"></div>
+</div>
+<script>
+const FPS = 30, F = n => n / FPS;
+const E = { land:"power3.out", soft:"power2.out", snap:"expo.out", settle:"back.out(1.15)", exit:"power2.in", throw:"power4.in", move:"power2.inOut" };
+const tl = gsap.timeline({paused:true});
+const CAPS = [{"id": "cap0", "s": 0.07, "e": 0.4, "k": "hook", "w": [["w0", 0.11, false], ["w1", 0.28, false]]}, {"id": "cap1", "s": 0.4, "e": 1.1, "k": "hook", "w": [["w2", 0.44, false], ["w3", 0.68, false]]}, {"id": "cap2", "s": 1.1, "e": 1.64, "k": "hook", "w": [["w4", 1.14, false], ["w5", 1.29, true]]}, {"id": "cap3", "s": 1.64, "e": 1.92, "k": "hook", "w": [["w6", 1.68, false]]}, {"id": "cap4", "s": 1.92, "e": 2.87, "k": "hook", "w": [["w7", 1.96, true], ["w8", 2.39, true]]}, {"id": "cap5", "s": 2.87, "e": 3.76, "k": "body", "w": [["w9", 2.91, false], ["w10", 3.65, false]]}, {"id": "cap6", "s": 3.76, "e": 5.01, "k": "body", "w": [["w11", 3.8, false], ["w12", 4.09, false], ["w13", 4.22, false]]}, {"id": "cap7", "s": 5.01, "e": 5.8, "k": "body", "w": [["w14", 5.05, false], ["w15", 5.34, false], ["w16", 5.66, false]]}, {"id": "cap8", "s": 5.8, "e": 6.31, "k": "body", "w": [["w17", 5.84, true]]}, {"id": "cap9", "s": 6.31, "e": 6.77, "k": "body", "w": [["w18", 6.35, false], ["w19", 6.67, false]]}, {"id": "cap10", "s": 6.77, "e": 7.33, "k": "body", "w": [["w20", 6.81, true], ["w21", 7.14, true]]}, {"id": "cap11", "s": 7.33, "e": 8.17, "k": "body", "w": [["w22", 7.37, false], ["w23", 7.68, false], ["w24", 8.03, false]]}, {"id": "cap12", "s": 8.17, "e": 9.08, "k": "body", "w": [["w25", 8.21, false], ["w26", 8.44, true]]}, {"id": "cap13", "s": 9.08, "e": 9.58, "k": "body", "w": [["w27", 9.12, false], ["w28", 9.32, false]]}, {"id": "cap14", "s": 9.58, "e": 10.5, "k": "body", "w": [["w29", 9.62, true], ["w30", 10.14, false]]}, {"id": "cap15", "s": 10.5, "e": 11.95, "k": "body", "w": [["w31", 10.54, false], ["w32", 10.86, true], ["w33", 11.3, true]]}, {"id": "cap16", "s": 11.95, "e": 13.29, "k": "body", "w": [["w34", 11.99, false], ["w35", 12.49, true], ["w36", 12.9, true]]}, {"id": "cap17", "s": 13.29, "e": 13.99, "k": "body", "w": [["w37", 13.33, false], ["w38", 13.62, false]]}, {"id": "cap18", "s": 13.99, "e": 15.2, "k": "body", "w": [["w39", 14.03, true], ["w40", 14.53, false], ["w41", 14.83, false]]}, {"id": "cap19", "s": 15.2, "e": 16.52, "k": "body", "w": [["w42", 15.24, false], ["w43", 15.58, false], ["w44", 15.76, true]]}, {"id": "cap20", "s": 16.52, "e": 17.44, "k": "body", "w": [["w45", 16.56, false], ["w46", 16.87, true]]}, {"id": "cap21", "s": 17.44, "e": 18.0, "k": "body", "w": [["w47", 17.48, false], ["w48", 17.84, false]]}, {"id": "cap22", "s": 18.0, "e": 18.76, "k": "body", "w": [["w49", 18.04, true], ["w50", 18.54, false]]}, {"id": "cap23", "s": 18.76, "e": 19.83, "k": "body", "w": [["w51", 18.8, true], ["w52", 19.43, false]]}, {"id": "cap24", "s": 19.83, "e": 20.46, "k": "body", "w": [["w53", 19.87, true], ["w54", 20.3, true]]}, {"id": "cap25", "s": 20.46, "e": 21.31, "k": "body", "w": [["w55", 20.5, false]]}, {"id": "cap26", "s": 21.31, "e": 22.1, "k": "body", "w": [["w56", 21.35, false], ["w57", 21.72, false], ["w58", 21.9, false]]}, {"id": "cap27", "s": 22.1, "e": 23.06, "k": "body", "w": [["w59", 22.14, false], ["w60", 22.35, false], ["w61", 22.72, true]]}, {"id": "cap28", "s": 23.06, "e": 24.06, "k": "body", "w": [["w62", 23.1, false], ["w63", 23.4, true], ["w64", 23.83, true]]}, {"id": "cap29", "s": 24.06, "e": 24.67, "k": "body", "w": [["w65", 24.1, false], ["w66", 24.26, false]]}, {"id": "cap30", "s": 24.67, "e": 25.46, "k": "body", "w": [["w67", 24.71, false], ["w68", 25.06, false], ["w69", 25.29, false]]}, {"id": "cap31", "s": 25.46, "e": 26.53, "k": "body", "w": [["w70", 25.5, false], ["w71", 25.7, false], ["w72", 26.14, true]]}];
+
+// progress bar
+tl.fromTo("#bar",{scaleX:0},{scaleX:1,duration:26.53,ease:"none"},0);
+
+// ---- captions (karaoke) ----
+CAPS.forEach(c => {
+  const big = c.k !== "body";
+  tl.fromTo("#"+c.id,{opacity:0,y:big?0:40,scale:big?1.5:1},{opacity:1,y:0,scale:1,duration:F(big?7:10),ease:big?E.snap:E.land},c.s);
+  c.w.forEach(([id,t,em],j) => {
+    if (c.k === "body") {
+      if (!em) tl.to("#"+id,{color:"#ef6a2a",duration:F(3),ease:"none"},t);
+      tl.fromTo("#"+id,{scale:1.14},{scale:1,duration:F(7),ease:E.snap,immediateRender:false},t);
+    } else if (j>0) {
+      tl.fromTo("#"+id,{opacity:0,scale:1.6},{opacity:1,scale:1,duration:F(6),ease:E.snap,immediateRender:false},t);
+    }
+  });
+  tl.to("#"+c.id,{opacity:0,y:-18,duration:F(5),ease:E.exit},c.e-F(5));
+});
+// body words reset colour inside each group: emphasised words keep box
+
+// ---- B1 hook 0-2.5 ----
+tl.fromTo("#cam",{scale:1.15},{scale:1.1,duration:1.9,ease:"none"},0);
+tl.fromTo("#hDark",{opacity:0,x:-260},{opacity:1,x:0,duration:F(10),ease:E.land},0.12);
+tl.to("#glow",{opacity:.8,duration:0.6,ease:E.soft},1.29);
+tl.to("#hDark",{opacity:0,y:-120,duration:F(6),ease:E.throw},1.96-F(6));
+tl.fromTo("#h7",{opacity:0,scale:2.6},{opacity:1,scale:1,duration:F(8),ease:E.snap},1.96);
+tl.to("#cam",{scale:1.15,duration:F(6),ease:E.snap},1.96);
+tl.to("#h7",{opacity:0,y:-160,duration:F(6),ease:E.throw},2.5-F(6));
+// cut into main
+tl.set("#flash",{opacity:.9},2.5); tl.to("#flash",{opacity:0,duration:F(5),ease:E.exit},2.5+F(2));
+tl.set("#glow",{opacity:0},2.5);
+tl.set("#cam",{scale:1},2.5);
+tl.to("#cam",{scale:1.06,duration:2.2,ease:"none"},2.55);
+// B2: punch on source cut, KUSAM mood
+tl.set("#cam",{scale:1.1},4.83);
+tl.to("#cam",{scale:1.04,duration:1.3,ease:"none"},4.85);
+tl.to("#stage",{filter:"saturate(0.6) brightness(0.93)",duration:F(8),ease:E.soft},5.8);
+tl.to("#tint",{opacity:.5,duration:F(8),ease:E.soft},5.8);
+tl.fromTo("#hKusam",{opacity:0,y:-80},{opacity:1,y:0,duration:F(9),ease:E.land},5.84);
+tl.to("#hKusam",{x:-14,duration:F(2),ease:"none",yoyo:true,repeat:3},5.9);
+tl.to("#hKusam",{opacity:0,x:-300,duration:F(6),ease:E.throw},6.66);
+// B3: ring on cheek + chips
+tl.set("#ring",{opacity:1},6.8);
+tl.fromTo("#ringE",{strokeDashoffset:900},{strokeDashoffset:0,duration:F(12),ease:E.land},6.81);
+tl.fromTo("#chDark",{opacity:0,x:-240,rotation:-3},{opacity:1,x:0,rotation:-3,duration:F(10),ease:E.land},6.81);
+tl.fromTo("#chTak",{opacity:0,x:260,rotation:2},{opacity:1,x:0,rotation:2,duration:F(10),ease:E.land},8.21);
+tl.to("#cam",{scale:1.08,duration:F(8),ease:E.snap},8.21);
+tl.to("#ring",{opacity:0,scale:1.3,duration:F(5),ease:E.exit},7.27-F(5));
+tl.to(["#chDark","#chTak"],{opacity:0,y:-60,duration:F(6),ease:E.exit},8.88-F(6));
+// B4: mood lift + product tag
+tl.set("#stage",{filter:"saturate(1) brightness(1)"},8.88);
+tl.set("#tint",{opacity:0},8.88);
+tl.set("#cam",{scale:1.1},8.88);
+tl.to("#cam",{scale:1.02,duration:1.4,ease:"none"},8.9);
+tl.fromTo("#glow",{opacity:0},{opacity:.6,duration:F(10),ease:E.soft,immediateRender:false},8.9);
+tl.fromTo("#tag",{opacity:0,y:-90},{opacity:1,y:0,duration:F(11),ease:E.settle},9.55);
+tl.fromTo("#tagLine",{opacity:0,scaleY:0.2},{opacity:1,scaleY:1,duration:F(8),ease:E.land},9.7);
+tl.to(["#tag","#tagLine"],{opacity:0,x:-200,duration:F(6),ease:E.exit},10.32);
+tl.to("#glow",{opacity:0,duration:F(6),ease:E.exit},10.3);
+// B5: silence -> 90,000 B-roll
+tl.set("#flash",{opacity:.85},10.86); tl.to("#flash",{opacity:0,duration:F(5),ease:E.exit},10.86+F(2));
+tl.fromTo("#broll",{opacity:0},{opacity:1,duration:F(2),ease:"none"},10.86);
+tl.fromTo("#bimg",{scale:1.18,y:40},{scale:1.04,y:0,duration:2.6,ease:"none"},10.86);
+const cnt={v:0};
+tl.fromTo("#count",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:F(8),ease:E.snap},10.9);
+tl.to(cnt,{v:90000,duration:0.7,ease:"power2.out",onUpdate:()=>{document.getElementById("count").textContent=Math.round(cnt.v).toLocaleString("en-US");}},10.95);
+tl.fromTo("#chVit",{opacity:0,y:80},{opacity:1,y:0,duration:F(10),ease:E.land},11.95);
+const CX=[80,250,430,610,800,940,160,520,700,880,330,60], CR=[-25,18,-12,30,-20,10,22,-30,15,-8,26,-16];
+CX.forEach((x,k)=>{
+  const t0=12.0+k*0.09;
+  tl.set("#cp"+k,{y:0,rotation:CR[k],opacity:1},t0);
+  tl.to("#cp"+k,{y:1270+(k%4)*160,rotation:CR[k]*3,duration:0.9+(k%3)*0.15,ease:"power2.in"},t0);
+  tl.to("#cp"+k,{opacity:0,duration:F(4),ease:"none"},t0+0.85+(k%3)*0.15);
+});
+tl.to(["#count","#chVit"],{opacity:0,y:-120,duration:F(6),ease:E.throw},13.45-F(6));
+tl.set("#broll",{opacity:0},13.45);
+tl.set("#cam",{scale:1.1},13.45);
+tl.to("#cam",{scale:1.03,duration:1.45,ease:"none"},13.47);
+// B6: texture chips
+tl.set("#cam",{scale:1},14.95);
+tl.to("#cam",{scale:1.05,duration:1.5,ease:"none"},14.96);
+tl.fromTo("#chRingan",{opacity:0,x:-260,rotation:-2},{opacity:1,x:0,rotation:-2,duration:F(10),ease:E.land},15.74);
+tl.to("#cam",{scale:1.12,duration:F(8),ease:E.snap},16.56);
+tl.fromTo("#chMeresap",{opacity:0,x:300,rotation:2},{opacity:1,x:0,rotation:2,duration:F(10),ease:E.land},16.85);
+tl.to(["#chRingan","#chMeresap"],{opacity:0,y:-80,duration:F(6),ease:E.exit},17.23-F(6));
+// B7: polaroid + checklist (card layout)
+tl.set("#cam",{scale:1.06},17.23);
+tl.to("#stage",{filter:"blur(12px) brightness(0.85)",duration:F(9),ease:E.soft},17.45);
+tl.fromTo("#pol",{opacity:0,x:520,rotation:14},{opacity:1,x:0,rotation:5,duration:F(14),ease:E.soft},17.42);
+tl.fromTo("#chSens",{opacity:0,x:-300},{opacity:1,x:0,duration:F(10),ease:E.land},18.02);
+tl.fromTo("#chAcne",{opacity:0,x:-300},{opacity:1,x:0,duration:F(10),ease:E.land},18.78);
+tl.to("#pol",{rotation:3,duration:1.6,ease:"none"},18.0);
+tl.to(["#pol","#chSens","#chAcne"],{opacity:0,x:-700,duration:F(7),ease:E.throw},19.76-F(7));
+tl.to("#stage",{filter:"blur(0px) brightness(1)",duration:F(6),ease:E.exit},19.76-F(6));
+// B8: klinikal stamp + calendar
+tl.set("#cam",{scale:1},19.76);
+tl.fromTo("#stamp",{opacity:0,scale:2.8,rotation:-6},{opacity:1,scale:1,rotation:-6,duration:F(7),ease:E.throw},19.85);
+tl.to("#cam",{x:-10,duration:F(1),yoyo:true,repeat:3,ease:"none"},19.85+F(7));
+tl.to("#stamp",{opacity:0,y:-100,duration:F(6),ease:E.exit},21.05);
+tl.to("#stage",{filter:"blur(12px) brightness(0.85)",duration:F(9),ease:E.soft},21.35);
+tl.fromTo("#cal",{opacity:0,y:420},{opacity:1,y:0,duration:F(14),ease:E.soft},21.35);
+for (let k=0;k<7;k++) {
+  const t = 21.75 + k*0.24;
+  tl.to("#d"+k,{backgroundColor:k===6?"#ef6a2a":"#ffd9c2",color:k===6?"#fff6ee":"#3a2219",duration:F(3),ease:"none"},t);
+  tl.fromTo("#d"+k,{scale:1.3},{scale:1,duration:F(7),ease:E.snap,immediateRender:false},t);
+}
+tl.fromTo("#d6",{scale:1.6},{scale:1,duration:F(9),ease:E.settle,immediateRender:false},23.38);
+tl.to("#cal",{opacity:0,y:500,duration:F(7),ease:E.throw},23.95-F(7));
+tl.to("#stage",{filter:"blur(0px) brightness(1)",duration:F(6),ease:E.exit},23.95-F(6));
+// B9: NAK TRY? (silence before) + CTA
+tl.fromTo("#hTry",{opacity:0,scale:2.4},{opacity:1,scale:1,duration:F(7),ease:E.snap},24.08);
+tl.set("#cam",{scale:1},23.95);
+tl.to("#cam",{scale:1.12,duration:F(7),ease:E.snap},24.08);
+tl.to("#hTry",{opacity:0,y:-140,duration:F(6),ease:E.throw},24.66-F(6));
+tl.to("#cam",{scale:1.02,duration:F(10),ease:E.move},24.66);
+tl.fromTo("#basket",{opacity:0,x:-420},{opacity:1,x:0,duration:F(11),ease:E.land},24.72);
+tl.to("#basket",{y:14,duration:F(8),ease:E.move,yoyo:true,repeat:3},25.2);
+tl.fromTo("#chNaik",{opacity:0,y:120},{opacity:1,y:0,duration:F(8),ease:E.snap},25.68);
+tl.to("#cam",{scale:1.08,duration:F(8),ease:E.snap},25.68);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+</script>
+</body>
+</html>

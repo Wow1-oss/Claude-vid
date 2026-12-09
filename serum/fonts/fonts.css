@@ -1,0 +1,4 @@
+@font-face{font-family:"F Winky Sans";src:url("winky-sans-900-normal.woff2") format("woff2");font-weight:900;font-style:normal;font-display:block}
+.f-winky-sans{font-family:"F Winky Sans";font-weight:900;font-style:normal}
+@font-face{font-family:"F Winky Rough";src:url("winky-rough-900-normal.woff2") format("woff2");font-weight:900;font-style:normal;font-display:block}
+.f-winky-rough{font-family:"F Winky Rough";font-weight:900;font-style:normal}

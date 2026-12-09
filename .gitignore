@@ -10,3 +10,11 @@ edit/work-*/
 edit/.render.*/
 edit/.hyperframes/
 edit/renders/
+serum/work/
+serum/snaps/
+serum/src/*.wav
+serum/a.wav
+serum/footage.wav
+serum/.hyperframes/
+serum/.render.*/
+serum/renders/
