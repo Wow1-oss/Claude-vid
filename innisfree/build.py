@@ -73,7 +73,9 @@ run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "work/co
 # (file, in, out, place-at). "Saya tes pada kulit sensitif" (B 0.0-2.0) is deliberately NOT used:
 # it is a first-person testimonial. The sensitive-skin claim stays as on-screen text only.
 VO = [
-    ("src_drive/Skincare_serum_video_production.mp4", 0.00, 7.36, 0.00),   # Eh korang nampak tak... 90,000 kapsul Vitamin C tau
+    # v2: stutter "vi-" at 6.13-6.31 (kapsul vi- vitamin C) spliced out -> two pieces, tight 10ms fades at the splice
+    ("src_drive/Skincare_serum_video_production.mp4", 0.00, 6.13, 0.00),   # Eh korang nampak tak... 90,000 kapsul
+    ("src_drive/Skincare_serum_video_production.mp4", 6.31, 7.36, 6.13),   # vitamin C tau
     ("src_drive/Model_applying_skincare_serum.mp4", 6.20, 8.62, 8.00),     # Texture pun lightweight, cepat meresap
     ("src_drive/Model_applying_skincare_serum.mp4", 0.00, 4.56, 11.70),    # Dia bantu pudarkan dark spot ... lebih sekata
     ("src_drive/Skincare_UGC_video_production_sc.mp4", 3.32, 7.72, 17.40), # Menurut Innisfree, dark spot ... tujuh hari
@@ -85,7 +87,8 @@ def load(f, a, b):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-to", str(b), "-i", f, "-ac", "1", "-ar", str(SR),
                           "-af", "highpass=f=80,afftdn=nf=-35", "-f", "f32le", "-"], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.float32).astype(float)
-    fi, fo = int(0.012 * SR), int(0.04 * SR)
+    fi = int((0.006 if a > 0 else 0.012) * SR)
+    fo = int((0.010 if (f, b) == ("src_drive/Skincare_serum_video_production.mp4", 6.13) else 0.04) * SR)
     x[:fi] *= np.linspace(0, 1, fi); x[-fo:] *= np.linspace(1, 0, fo)
     return x
 for f, a, b, at in VO:

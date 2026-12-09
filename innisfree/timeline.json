@@ -77,9 +77,16 @@
   {
    "file": "src_drive/Skincare_serum_video_production.mp4",
    "in": 0.0,
-   "out": 7.36,
+   "out": 6.13,
    "at": 0.0,
-   "end": 7.36
+   "end": 6.13
+  },
+  {
+   "file": "src_drive/Skincare_serum_video_production.mp4",
+   "in": 6.31,
+   "out": 7.36,
+   "at": 6.13,
+   "end": 7.18
   },
   {
    "file": "src_drive/Model_applying_skincare_serum.mp4",

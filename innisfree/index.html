@@ -50,9 +50,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 /* CTA */
 #cta{top:290px;font-size:66px;padding:26px 46px 28px}
 
-/* AI disclosure */
-#ai{position:absolute;left:60px;top:204px;opacity:0;font-size:24px;font-weight:500;letter-spacing:.2px;color:var(--ivory);
-  background:rgba(48,48,48,.45);border-radius:12px;padding:6px 14px 8px}
 </style>
 </head>
 <body>
@@ -74,7 +71,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   <div id="claim" class="pill">Dark spot nampak lebih pudar<br>dalam <span class="o">7 hari*</span></div>
   <div id="disc">*Berdasarkan ujian klinikal melibatkan 32 wanita. Hasil individu mungkin berbeza.</div>
   <div id="cta" class="pill">Nak try?<br>Check <span class="o">beg kuning</span></div>
-  <div id="ai">Kandungan dijana AI</div>
 </div>
 
 <script>
@@ -134,9 +130,9 @@ tl.fromTo("#cta", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: F(12), ea
 tl.fromTo("#cta .o", { opacity: .55 }, { opacity: 1, duration: F(9), ease: E.soft }, S.S10);
 tl.set("#cta", { opacity: 1 }, S.END - F(1));
 
-// AI disclosure: present throughout
-tl.fromTo("#ai", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: F(10), ease: E.land }, 0.1);
-tl.set("#ai", { opacity: 1 }, S.END - F(1));
+// v2: +10% brightness on the post-application model shots (from the 18.23s cut to the product end card)
+tl.set("#stage", { filter: "brightness(1.1)" }, S.S8);
+tl.set("#stage", { filter: "brightness(1)" }, S.S10);
 
 window.__timelines = window.__timelines || {};
 window.__timelines['main'] = tl;
