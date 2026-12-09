@@ -1,0 +1,11 @@
+id,start_s,end_s,shot,text,position
+ai_label,0.10,27.57,all,"Kandungan dijana AI",top-left y204
+hook,0.12,2.92,S1 C serum drop + capsules on hand (push-in 1.08->1.20),"Eh, nampak tak benda halus ni?",top y300
+product_name,3.15,4.45,S2 real product photo (label),"Innisfree Vitamin C Serum / Green Tea Enzyme Brightening · 30ml",top y300
+number,4.62,7.35,S2 photo -> S3 dropper out of bottle,"±90,000 Vitamin C capsules (90,000 = 132px orange)",top y250
+texture,8.00,11.55,S4 dispensing into palm -> S5 spreading on hand,"Lightweight • Cepat meresap",top y290
+skin_concern,12.30,15.25,S6 applying to cheek close-up,"Dark spots & uneven skin tone",top y290
+sensitive,15.55,18.60,S7 natural finish (profile),"Diuji pada kulit sensitif",top y290
+claim_7day,18.90,23.05,S8 gentle touch -> S9 product beside face,"Dark spot nampak lebih pudar dalam 7 hari*",top y290
+disclaimer,19.10,23.05,S8-S9,"*Berdasarkan ujian klinikal melibatkan 32 wanita. Hasil individu mungkin berbeza.",bottom y1404 (above UI zone)
+cta,23.30,27.57,S9 product beside face -> S10 clean product end card,"Nak try? Check beg kuning",top y290

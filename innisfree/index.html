@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="vendor/gsap.min.js"></script>
+<style>
+:root{--ivory:#FAF8F3;--beige:#ECDCCF;--pink:#D9AFB8;--orange:#ED702B;--char:#303030}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"F Dm Sans",sans-serif;font-weight:600;color:var(--char)}
+#ground{position:absolute;inset:0;background:var(--beige)}
+#cam{position:absolute;inset:0;transform-origin:50% 50%}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage video{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+/* soft top scrim so ivory pills sit calmly; very light, keeps footage natural */
+#scrim{position:absolute;left:0;right:0;top:0;height:620px;opacity:0;
+  background:linear-gradient(180deg,rgba(48,48,48,.20),rgba(48,48,48,0))}
+
+/* --- text system: one pill style + orange emphasis --- */
+.pill{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;max-width:900px;text-align:center;opacity:0;
+  background:rgba(250,248,243,.94);border-radius:30px;padding:20px 38px 22px;
+  font-size:54px;line-height:1.18;letter-spacing:-.5px;color:var(--char);
+  box-shadow:0 14px 40px rgba(48,48,48,.14)}
+.pill .o{color:var(--orange)}
+.pill .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--pink);margin:0 18px;vertical-align:middle;position:relative;top:-4px}
+.top{top:290px}
+
+/* hook */
+#hook{top:300px;font-size:62px;padding:24px 42px 26px}
+
+/* product name reveal */
+#pname{top:300px;padding:22px 40px 24px;font-size:46px;line-height:1.2}
+#pname small{display:block;font-size:31px;font-weight:500;color:#6b6460;letter-spacing:0;margin-top:6px}
+
+/* 90,000 card */
+#num{position:absolute;left:0;right:0;margin:0 auto;text-align:center;top:250px;width:fit-content;opacity:0;background:rgba(250,248,243,.94);border-radius:34px;
+  padding:22px 30px 26px;box-shadow:0 14px 40px rgba(48,48,48,.14)}
+#num .big{font-size:132px;line-height:1;color:var(--orange);font-weight:700;letter-spacing:-3px;white-space:nowrap}
+#num .big .pm{font-size:84px;font-weight:600;vertical-align:10px;margin-right:6px}
+#num .sub{font-size:40px;line-height:1.15;margin-top:8px;color:var(--char)}
+
+/* claim + disclaimer */
+#claim{top:290px;font-size:52px}
+#disc{position:absolute;left:70px;width:860px;top:1404px;opacity:0;
+  font-size:31px;line-height:1.3;font-weight:500;color:var(--ivory);letter-spacing:0;
+  background:rgba(48,48,48,.62);border-radius:16px;padding:12px 20px 14px}
+
+/* CTA */
+#cta{top:290px;font-size:66px;padding:26px 46px 28px}
+
+/* AI disclosure */
+#ai{position:absolute;left:60px;top:204px;opacity:0;font-size:24px;font-weight:500;letter-spacing:.2px;color:var(--ivory);
+  background:rgba(48,48,48,.45);border-radius:12px;padding:6px 14px 8px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="27.5667" data-width="1080" data-height="1920">
+  <div id="ground" class="clip" data-start="0" data-duration="27.5667"></div>
+  <div id="cam">
+    <div id="stage">
+      <video id="vid" class="clip" src="footage.mp4" data-start="0" data-duration="27.5667" muted></video>
+    </div>
+  </div>
+  <div id="scrim"></div>
+
+  <div id="hook" class="pill">Eh, nampak tak benda <span class="o">halus</span> ni?</div>
+  <div id="pname" class="pill">Innisfree Vitamin C Serum<small>Green Tea Enzyme Brightening · 30ml</small></div>
+  <div id="num"><div class="big"><span class="pm">±</span>90,000</div><div class="sub">Vitamin C capsules</div></div>
+  <div id="tex" class="pill top"><span class="o">Lightweight</span><span class="dot"></span>Cepat meresap</div>
+  <div id="spot" class="pill top"><span class="o">Dark spots</span> &amp; uneven skin tone</div>
+  <div id="sens" class="pill top">Diuji pada <span class="o">kulit sensitif</span></div>
+  <div id="claim" class="pill">Dark spot nampak lebih pudar<br>dalam <span class="o">7 hari*</span></div>
+  <div id="disc">*Berdasarkan ujian klinikal melibatkan 32 wanita. Hasil individu mungkin berbeza.</div>
+  <div id="cta" class="pill">Nak try?<br>Check <span class="o">beg kuning</span></div>
+  <div id="ai">Kandungan dijana AI</div>
+</div>
+
+<script>
+const FPS = 30, F = n => n / FPS;
+const E = { land:"power3.out", soft:"power2.out", snap:"expo.out", exit:"power2.in", move:"power2.inOut" };
+const tl = gsap.timeline({ paused: true });
+
+// segment starts (from timeline.json)
+const S = { S1:0, S2:3.0, S3:5.9, S4:7.4333, S5:9.4, S6:11.7, S7:15.3, S8:18.2333, S9:21.1667, S10:25.1667, END:27.5667 };
+
+// ---- camera: subtle digital push-ins only (footage is upscaled 720p, keep <= 1.2) ----
+tl.set("#cam", { scale: 1.08, transformOrigin: "50% 58%" }, 0);
+tl.to("#cam", { scale: 1.2, duration: S.S2 - 0.0, ease: "none" }, 0);                 // hook ECU texture
+tl.set("#cam", { scale: 1.0, transformOrigin: "40% 55%" }, S.S2);
+tl.to("#cam", { scale: 1.06, duration: S.S3 - S.S2, ease: "none" }, S.S2);            // product photo
+tl.set("#cam", { scale: 1.0, transformOrigin: "50% 50%" }, S.S3);
+tl.to("#cam", { scale: 1.03, duration: S.S4 - S.S3, ease: "none" }, S.S3);
+tl.set("#cam", { scale: 1.0 }, S.S4);
+tl.set("#cam", { scale: 1.04, transformOrigin: "45% 60%" }, S.S5);
+tl.to("#cam", { scale: 1.1, duration: S.S6 - S.S5, ease: "none" }, S.S5);
+tl.set("#cam", { scale: 1.0, transformOrigin: "55% 40%" }, S.S6);
+tl.to("#cam", { scale: 1.05, duration: S.S7 - S.S6, ease: "none" }, S.S6);           // application close-up
+tl.set("#cam", { scale: 1.0, transformOrigin: "50% 45%" }, S.S7);
+tl.to("#cam", { scale: 1.03, duration: S.S8 - S.S7, ease: "none" }, S.S7);
+tl.set("#cam", { scale: 1.0 }, S.S8);
+tl.set("#cam", { scale: 1.0, transformOrigin: "40% 50%" }, S.S9);
+tl.to("#cam", { scale: 1.04, duration: S.S10 - S.S9, ease: "none" }, S.S9);
+tl.set("#cam", { scale: 1.0, transformOrigin: "50% 60%" }, S.S10);
+tl.to("#cam", { scale: 1.06, duration: S.END - S.S10, ease: "none" }, S.S10);        // clean product end
+
+// light top scrim whenever a top pill is on
+tl.fromTo("#scrim", { opacity: 0 }, { opacity: 1, duration: F(10), ease: E.soft }, 0.1);
+
+// ---- text in/out helpers: gentle rise + opacity, quick calm exit ----
+function inOut(sel, t0, t1, dy = 26) {
+  tl.fromTo(sel, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: F(12), ease: E.land, immediateRender: false }, t0);
+  tl.to(sel, { opacity: 0, y: -10, duration: F(8), ease: E.exit }, t1 - F(8));
+  tl.set(sel, { opacity: 0 }, t1);
+}
+inOut("#hook", 0.12, 2.92);
+inOut("#pname", 3.15, 4.45);
+// 90,000: card rises, number settles from slightly larger (subtle)
+tl.fromTo("#num", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: F(12), ease: E.land }, 4.62);
+tl.fromTo("#num .big", { scale: 1.12, opacity: 0, transformOrigin: "50% 60%" }, { scale: 1, opacity: 1, duration: F(14), ease: E.snap }, 4.66);
+tl.fromTo("#num .sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: F(10), ease: E.land }, 5.6);
+tl.to("#num", { opacity: 0, y: -10, duration: F(8), ease: E.exit }, 7.35 - F(8));
+tl.set("#num", { opacity: 0 }, 7.35);
+inOut("#tex", 8.0, 11.55);
+inOut("#spot", 12.3, 15.25);
+inOut("#sens", 15.55, 18.6);
+inOut("#claim", 18.9, 23.05);
+tl.fromTo("#disc", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: F(10), ease: E.land }, 19.1);
+tl.to("#disc", { opacity: 0, duration: F(8), ease: E.exit }, 23.05 - F(8));
+tl.set("#disc", { opacity: 0 }, 23.05);
+tl.fromTo("#cta", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: F(12), ease: E.land }, 23.3);
+// tiny emphasis on keyword when product end card appears
+tl.fromTo("#cta .o", { opacity: .55 }, { opacity: 1, duration: F(9), ease: E.soft }, S.S10);
+tl.set("#cta", { opacity: 1 }, S.END - F(1));
+
+// AI disclosure: present throughout
+tl.fromTo("#ai", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: F(10), ease: E.land }, 0.1);
+tl.set("#ai", { opacity: 1 }, S.END - F(1));
+
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+</script>
+</body>
+</html>

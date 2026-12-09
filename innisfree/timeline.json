@@ -1,0 +1,113 @@
+{
+ "fps": 30,
+ "total": 27.566666666666666,
+ "segments": [
+  {
+   "seg": "S1",
+   "src": "C",
+   "in": 0.0,
+   "start": 0.0,
+   "end": 3.0
+  },
+  {
+   "seg": "S2",
+   "src": "P1",
+   "in": 0,
+   "start": 3.0,
+   "end": 5.9
+  },
+  {
+   "seg": "S3",
+   "src": "A",
+   "in": 0.4,
+   "start": 5.9,
+   "end": 7.4333
+  },
+  {
+   "seg": "S4",
+   "src": "A",
+   "in": 3.0,
+   "start": 7.4333,
+   "end": 9.4
+  },
+  {
+   "seg": "S5",
+   "src": "C",
+   "in": 3.4,
+   "start": 9.4,
+   "end": 11.7
+  },
+  {
+   "seg": "S6",
+   "src": "A",
+   "in": 6.0,
+   "start": 11.7,
+   "end": 15.3
+  },
+  {
+   "seg": "S7",
+   "src": "B",
+   "in": 0.0,
+   "start": 15.3,
+   "end": 18.2333
+  },
+  {
+   "seg": "S8",
+   "src": "B",
+   "in": 3.0,
+   "start": 18.2333,
+   "end": 21.1667
+  },
+  {
+   "seg": "S9",
+   "src": "B",
+   "in": 6.0,
+   "start": 21.1667,
+   "end": 25.1667
+  },
+  {
+   "seg": "S10",
+   "src": "P2",
+   "in": 0,
+   "start": 25.1667,
+   "end": 27.5667
+  }
+ ],
+ "vo": [
+  {
+   "file": "src_drive/Skincare_serum_video_production.mp4",
+   "in": 0.0,
+   "out": 7.36,
+   "at": 0.0,
+   "end": 7.36
+  },
+  {
+   "file": "src_drive/Model_applying_skincare_serum.mp4",
+   "in": 6.2,
+   "out": 8.62,
+   "at": 8.0,
+   "end": 10.42
+  },
+  {
+   "file": "src_drive/Model_applying_skincare_serum.mp4",
+   "in": 0.0,
+   "out": 4.56,
+   "at": 11.7,
+   "end": 16.26
+  },
+  {
+   "file": "src_drive/Skincare_UGC_video_production_sc.mp4",
+   "in": 3.32,
+   "out": 7.72,
+   "at": 17.4,
+   "end": 21.8
+  },
+  {
+   "file": "src_drive/Skincare_UGC_video_production_sc.mp4",
+   "in": 8.7,
+   "out": 9.58,
+   "at": 23.3,
+   "end": 24.18
+  }
+ ]
+}
